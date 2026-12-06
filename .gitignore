@@ -1,0 +1,32 @@
+# 本地环境变量和密钥
+.env
+.env.*
+!.env.example
+
+# Streamlit 密钥
+.streamlit/secrets.toml
+
+# Python 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 本地运行内容
+logs/
+*.log
+runtime/
+outputs/
+private_data/
+*.sqlite
+*.sqlite3
+*.db
+
+# 常见私钥文件
+*.pem
+*.key
+*.p12
+*.pfx
