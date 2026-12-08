@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="RiskLens 账单钱币盾牌">
+<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#2DD4BF"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs>
+<rect x="5" y="5" width="118" height="118" rx="32" fill="#113C39"/>
+<path d="M64 18 103 32v30c0 25-18 41-39 50-21-9-39-25-39-50V32Z" fill="url(#a)"/>
+<path d="M41 35h38a6 6 0 0 1 6 6v48l-7-4-7 4-7-4-7 4-7-4-9 4Z" fill="#F4FFFD"/>
+<path d="M51 48h23M51 59h14M51 70h9" stroke="#0F766E" stroke-width="5" stroke-linecap="round"/>
+<circle cx="87" cy="81" r="20" fill="#F6C66A" stroke="#113C39" stroke-width="4"/>
+<path d="m79 70 8 9 8-9m-8 9v13m-7-10h14m-14 6h14" fill="none" stroke="#684614" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
