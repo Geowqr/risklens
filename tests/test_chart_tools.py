@@ -16,6 +16,12 @@ def call(**args):
     return response(calls=[("create_chart",args)])
 
 
+def dual_plans(dim):
+    return {"plans":[{"params":dict(type=k, dimension=dim, y="客户数", metrics=["未偿本金"]),
+                      "reason":"左右轴对照两项指标。" if k=="line" else "用柱高区分客户规模。"}
+                     for k in ("line","bar")]}
+
+
 class ChartTests(unittest.TestCase):
     def setUp(self):
         self.ws = ready()
@@ -91,11 +97,11 @@ class ChartTests(unittest.TestCase):
             app.button(key="pick_chart").click().run()
             self.assertFalse(app.exception)
             app.selectbox(key="skill_option_chart_kind").select("bubble").run()
-            with patch("provider.request_json",return_value={"ids":[0]}):
+            with patch("provider.request_json",return_value={"plans":[{"params":{k:v for k,v in BUBBLE.items() if k!="color"},"reason":"气泡面积用于补充余额信息。"}]}):
                 app.button(key="chart_recommend").click().run()
             self.assertFalse(app.exception)
             self.assertFalse(app.get("plotly_chart"))
-            self.assertTrue(app.button(key="chart_generate").disabled)
+            self.assertNotIn("chart_generate", [b.key for b in app.button])
             pick = app.radio(key="skill_option_chart_pick")
             pick.set_value(pick.options[0]).run()
             app.button(key="chart_generate").click().run()
@@ -110,7 +116,7 @@ class ChartTests(unittest.TestCase):
 
 
     def test_dual_recommendation_and_selection(self):
-        with patch("provider.settings",return_value={"MODEL_API_KEY":"fake"}), patch("provider.request_json",return_value={"ids":[0,1]}) as model:
+        with patch("provider.settings",return_value={"MODEL_API_KEY":"fake"}), patch("provider.request_json",return_value=dual_plans("渠道")) as model:
             app = agreed_app(self,30).run()
             state = app.session_state
             state["owner"]="owner"
@@ -152,7 +158,7 @@ class ChartTests(unittest.TestCase):
 
     def test_demo_chart_flow(self):
         import numpy as np
-        with patch("provider.settings",return_value={"MODEL_API_KEY":"fake"}), patch("provider.request_json",return_value={"ids":[0,1]}):
+        with patch("provider.settings",return_value={"MODEL_API_KEY":"fake"}), patch("provider.request_json",return_value=dual_plans("观察月")):
             app = agreed_app(self,60).run()
             state = app.session_state
             for key in ("load_demo","confirm_fields","approve_data","pick_chart"):

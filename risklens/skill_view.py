@@ -1,13 +1,15 @@
 """Dashboard-independent, explicit review gates for report and scorecard tasks."""
 import streamlit as st
 
+from .skill_loader import catalog
+
 
 def detect_skill(*args, **kwargs):
     from .router import detect_skill as detect
     return detect(*args, **kwargs)
 
 
-NAMES = {"report": "生成贷后风控分析报告", "card": "生成贷后评分卡（C卡）", "chart":"统计绘图"}
+NAMES = {key: meta["title"] for key, meta in catalog().items()}
 
 
 def clear_tasks(keep_selection=False):

@@ -166,6 +166,9 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
         "correction":"当前是提交选中字段纠错入口。只有明确的纠错说明才能提出修正。"
     }
     messages = [{"role": "system", "content": PROMPT + hints.get(entry,"") + (PREVIEW_HINT if editing else "")}]
+    if entry == "main" and focus in ("report", "card"):
+        from .skill_loader import instructions
+        messages[0]["content"] += instructions(focus)
     if analysis:
         messages[0]["content"] += """
 意图提示只是候选，优先遵循用户原话。简单问题直接回答。跨期和归因分析先核对所需月份和口径，按需调用 compare_periods、risk_contribution、detect_anomaly。
