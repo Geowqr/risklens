@@ -189,7 +189,7 @@ def valid_date(values, months):
     return dates.notna() & dates.dt.strftime("%Y-%m").astype("string").le(months).fillna(False)
 
 
-def vintage(page, df, end, filters):
+def vintage_rows(df, end, filters):
     if not present(df,"origination_month","closing_dpd"):
         return
     hist = df[df.month.le(end)].dropna(subset=["origination_month"]).copy()
@@ -220,7 +220,13 @@ def vintage(page, df, end, filters):
             coverage = (count+misses.get(age,0))/sizes
             rows.append({"批次":batch,"MOB":age,"起始合同数":sizes,"覆盖率":coverage,
                          "累计DPD30+":count/sizes if coverage==1 else np.nan})
-    long = pd.DataFrame(rows)
+    return pd.DataFrame(rows)
+
+
+def vintage(page, df, end, filters):
+    long = vintage_rows(df, end, filters)
+    if long is None or long.empty:
+        return
     wide = long.pivot(index="批次",columns="MOB",values="累计DPD30+")
     wide.columns = [f"MOB{x}" for x in wide.columns]
     note = "MOB0 为放款月。分母固定为放款月已观测的合同；仅统计月末曾达 30 天者。未成熟或观察不完整的单元格留空。"

@@ -12,6 +12,7 @@ NAMES = {"report": "生成贷后风控分析报告", "card": "生成贷后评分
 
 def clear_tasks(keep_selection=False):
     st.session_state.pop("report_open", None)
+    st.session_state.pop("chart_action", None)
     for key in list(st.session_state):
         if key.startswith("skill_option_"):
             st.session_state.pop(key, None)
@@ -23,6 +24,7 @@ def clear_tasks(keep_selection=False):
 
 def choose(skill):
     st.session_state.pop("report_open", None)
+    st.session_state.pop("chart_action", None)
     st.session_state.skill_menu_revision = st.session_state.get("skill_menu_revision", 0) + 1
     st.session_state.task_skill = skill
     st.session_state.pop("active_options", None)
@@ -143,18 +145,6 @@ def card_options(df):
                 bins=bins, direction=direction, extras=extras)
 
 
-def skill_heading(skill, starting):
-    description = ("上传并核对数据后，可以先选图型，也可以让模型根据指标推荐。" if skill == "chart" else
-                   "核对合同月度快照后，选择分析周期、客群和报告章节。" if skill == "report" else
-                   "核对合同月度快照后，选择客群、预测目标和评分参数。")
-    subtitle = f'<span>{description}</span>' if starting else ""
-    with st.container(key="skill_heading", horizontal=True, wrap=False, gap="small", vertical_alignment="center"):
-        st.html(f'<div class="skill-identity"><div class="skill-symbol skill-{skill}" aria-hidden="true"></div>'
-                f'<div><h2>{NAMES[skill]}</h2>{subtitle}</div></div>')
-        st.button("退出技能", key="exit_skill", on_click=choose, args=(None,), type="tertiary",
-                  icon=":material/close:")
-
-
 def skill_start():
     from .ui import upload_controls, use_demo
     with st.container(key="skill_start", horizontal=True, vertical_alignment="center", gap="small"):
@@ -164,51 +154,40 @@ def skill_start():
         st.html('<span class="skill-formats">CSV / XLSX · 单文件 ≤ 48 MB</span>')
 
 
-def floating_report(ws, owner):
-    opened = st.session_state.get("report_open", False)
-    with st.container(key="skill_panel", gap=None):
-        with st.container(key="report_bar", horizontal=True, wrap=False,
-                          vertical_alignment="center", gap="xsmall"):
-            st.html('<div class="skill-identity"><div class="skill-symbol skill-report" aria-hidden="true"></div>'
-                    '<h2>生成贷后风控分析报告</h2></div>')
-            st.button("收起" if opened else "展开", key="toggle_report", type="tertiary",
-                      icon=":material/keyboard_arrow_down:" if opened else ":material/keyboard_arrow_up:",
-                      on_click=st.session_state.update, args=({"report_open": not opened},))
-        if opened:
-            with st.container(key="report_scroll", gap="small"):
-                st.button("退出技能", key="exit_skill", on_click=choose, args=(None,),
-                          type="tertiary", icon=":material/close:")
-                try:
-                    task_body(ws, owner, "report")
-                except ValueError as exc:
-                    st.warning(str(exc))
-
-
 def task_panel(ws, owner, dock):
     skill = st.session_state.get("task_skill")
     if not skill:
         return False
-    if (skill == "report" and ws and ws.receipt
-            and st.session_state.get("skill_result") == ("report", ws.artifact_id)
-            and st.session_state.get("skill_outputs", {}).get("report", {}).get("artifact") == ws.artifact_id):
-        with dock:
-            floating_report(ws, owner)
-        return True
-    with st.container(key="skill_panel", gap="small"):
-        skill_heading(skill, ws is None)
-        if ws is None:
-            skill_start()
-        elif ws.stage in ("CORRECTIONS_PENDING", "REVIEW_PENDING"):
-            st.caption("请先核对字段并批准数据，再选择生成选项。")
-        else:
-            try:
-                if skill == "chart":
-                    from .chart_view import panel
-                    panel(ws, owner)
-                else:
-                    task_body(ws, owner, skill)
-            except ValueError as exc:
-                st.warning(str(exc))
+    pending = ws and ws.stage in ("CORRECTIONS_PENDING", "REVIEW_PENDING")
+    preview = skill == "report" and ws and st.session_state.get("skill_result") == (skill, ws.artifact_id)
+    opened = st.session_state.get("report_open", not (pending or preview))
+    if skill == "chart" and ws and not pending:
+        from .chart_view import show_saved
+        show_saved(ws)
+    with dock, st.container(key="skill_panel", gap=None):
+        with st.container(key="report_bar", horizontal=True, wrap=False,
+                          vertical_alignment="center", gap="xsmall"):
+            st.html(f'<div class="skill-identity"><div class="skill-symbol skill-{skill}" aria-hidden="true"></div>'
+                    f'<h2>{NAMES[skill]}</h2></div>')
+            st.button("收起" if opened else "展开", key="toggle_report", type="tertiary",
+                      icon=":material/keyboard_arrow_down:" if opened else ":material/keyboard_arrow_up:",
+                      on_click=st.session_state.update, args=({"report_open": not opened},))
+            st.button("退出技能", key="exit_skill", on_click=choose, args=(None,),
+                      type="tertiary", icon=":material/close:")
+        if opened:
+            with st.container(key="report_scroll", gap="small"):
+                try:
+                    if ws is None:
+                        skill_start()
+                    elif pending:
+                        st.caption("请先核对字段并批准数据，再选择生成选项。")
+                    elif skill == "chart":
+                        from .chart_view import panel
+                        panel(ws, owner)
+                    else:
+                        task_body(ws, owner, skill)
+                except ValueError as exc:
+                    st.warning(str(exc))
     return True
 
 
@@ -311,6 +290,7 @@ def task_body(ws, owner, skill):
             output.update(artifact=ws.artifact_id, scope=scope, title=NAMES[skill][2:])
             st.session_state.setdefault("skill_outputs", {})[skill] = output
             st.session_state.skill_result = token
+            st.session_state.report_open = skill != "report"
             st.session_state.last_result = skill
             st.session_state.pop("skill_review", None)
             st.rerun()

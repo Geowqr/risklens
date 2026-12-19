@@ -213,6 +213,10 @@ def render_history():
                             continue
                         if "rows" in t.get("result",{}):render_result(t["result"],t.get("args",{}).get("chart_type","bar"),f"chat_{i}_{j}")
                         status = "未完成" if "error" in t["result"] else "已完成"
+                        if t["tool"] == "create_chart" and "error" in t["result"]:
+                            recovered = any(a["tool"] == "create_chart" and "receipt" in a["result"]
+                                            for a in item["traces"][j+1:])
+                            status = "本次尝试失败，后续已成功" if recovered else "绘图失败"
                         with st.expander("工具依据 · "+t["tool"]+" · "+status):
                             st.json(t)
                     if item.get("knowledge_context"):
@@ -648,6 +652,7 @@ def stop_turn(event):
     if st.session_state.get("turn_event") is event:
         st.session_state.pop("turn_event")
         st.session_state.pop("queued_prompt", None)
+        st.session_state.pop("chart_action", None)
         st.session_state.usage_notice = "已停止本轮生成。"
 
 
@@ -682,7 +687,7 @@ def composer(active, update, pending=False):
         text = st.text_area(
             "告诉 RiskLens 你想做什么", key="prompt_draft", max_chars=8000,
             height="content", persist_state="session", label_visibility="collapsed", disabled=bool(sending),
-            placeholder=("例如：按渠道比较逾期率，推荐两种图；或把气泡改为蓝色…" if st.session_state.get("task_skill")=="chart" else
+            placeholder=("在这里描述绘图需求或修改图表，例如：绘制账龄曲线…" if st.session_state.get("task_skill")=="chart" else
                          "可直接修改报告，例如：给每章补充解读，或精简第 02 章的解读…" if preview else
                          "继续提问，或说明需要调整的内容…" if active else "直接提问，或添加数据表进行分析…"),
         )
