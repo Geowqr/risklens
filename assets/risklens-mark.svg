@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title">
+  <title id="title">RiskLens 紫色金融风控盾牌</title>
+  <defs>
+    <linearGradient id="shield" x1="24" y1="24" x2="164" y2="172" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36265F"/><stop offset=".5" stop-color="#4A337B"/><stop offset="1" stop-color="#342356"/>
+    </linearGradient>
+    <linearGradient id="bars" x1="84" y1="147" x2="170" y2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8E63CB"/><stop offset=".55" stop-color="#62419B"/><stop offset="1" stop-color="#39255F"/>
+    </linearGradient>
+  </defs>
+  <path d="M74 173C40 157 21 127 21 91V45a5 5 0 0 1 3-4L94 17a6 6 0 0 1 4 0l69 25a4 4 0 0 1 3 4v43h-11V51L96 28 32 51v40c0 30 15 55 42 70Z" fill="url(#shield)"/>
+  <path d="M73 56h12l11 25 11-25h12l-16 31h13v8h-16v8h16v8h-16v12H90v-12H75v-8h15v-8H75v-8h13Z" transform="translate(0 -1) scale(1 .94)" fill="url(#shield)"/>
+  <g fill="url(#bars)">
+    <rect x="84" y="145" width="23" height="30" rx="2.5"/>
+    <rect x="116" y="122" width="23" height="53" rx="2.5"/>
+    <rect x="148" y="99" width="24" height="76" rx="2.5"/>
+  </g>
+</svg>

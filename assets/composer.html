@@ -1,0 +1,38 @@
+<script>
+(() => {
+  // Streamlit re-mounts HTML on reruns. Delegate once, only to the main composer.
+  if (window.risklensComposerKeys) return;
+  window.risklensComposerKeys = true;
+  // Leave only the space occupied by the visible Streamlit controls.
+  const header = document.querySelector('[data-testid="stHeader"]');
+  if (header) {
+    const align = () => {
+      const bar = document.querySelector(".risklens-topbar");
+      if (!bar) return;
+      const right = bar.getBoundingClientRect().right;
+      const controls = [...header.querySelectorAll("button, a, [data-testid=stStatusWidget]")]
+        .map(node => node.getBoundingClientRect())
+        .filter(rect => rect.width && rect.left > innerWidth / 2 && rect.top < 60);
+      const left = Math.min(right, ...controls.map(rect => rect.left));
+      document.documentElement.style.setProperty("--rl-toolbar-space", Math.ceil(right-left) + "px");
+    };
+    new MutationObserver(align).observe(header, {childList:true, subtree:true, attributes:true});
+    window.addEventListener("resize", align);
+    requestAnimationFrame(align);
+  }
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Enter" || event.isComposing || event.keyCode === 229 ||
+        event.shiftKey || event.altKey || event.ctrlKey || event.metaKey ||
+        !event.target.matches?.(".st-key-task_composer .st-key-prompt_draft textarea")) return;
+    const input = event.target;
+    const send = input.closest(".st-key-task_composer").querySelector(".st-key-send_prompt button");
+    if (!send) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.repeat || !input.value.trim() || send.disabled) return;
+    // Commit Streamlit's edited text before triggering the same action as a click.
+    input.blur();
+    send.click();
+  }, true);
+})();
+</script>

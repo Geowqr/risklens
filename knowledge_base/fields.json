@@ -1,0 +1,4733 @@
+[
+  {
+    "id": "field_account_id",
+    "title": "Account ID / 账户编号字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "合同号",
+    "targets": [
+      "account_id"
+    ],
+    "terms": [
+      "Account ID / 账户编号字段定义",
+      "field_account_id",
+      "account_id",
+      "Account ID / 账户编号",
+      "account id",
+      "账户编号",
+      "合同号",
+      "借据号",
+      "借据编号",
+      "贷款账号"
+    ],
+    "content": "合同或账户的稳定标识，用于合同月唯一键、跨月迁移配对和合同去重。 类型：identifier。",
+    "handling": "保留前导零；不得把客户号直接当合同号，也不得编造标识。",
+    "source_positions": [
+      3
+    ]
+  },
+  {
+    "id": "field_customer_id",
+    "title": "Customer ID / 客户编号字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "客户往来编码",
+    "targets": [
+      "customer_id"
+    ],
+    "terms": [
+      "Customer ID / 客户编号字段定义",
+      "field_customer_id",
+      "customer_id",
+      "Customer ID / 客户编号",
+      "customer id",
+      "客户编号",
+      "客户号",
+      "客户id",
+      "客户往来编码"
+    ],
+    "content": "客户的稳定标识，用于组内客户去重。同一客户可以持有多份合同。 类型：identifier。",
+    "handling": "跨组客户数不能直接相加；不得从合同号推造客户号。",
+    "source_positions": [
+      52
+    ]
+  },
+  {
+    "id": "field_month",
+    "title": "统计月份字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "统计月份",
+    "targets": [
+      "month"
+    ],
+    "terms": [
+      "统计月份字段定义",
+      "field_month",
+      "month",
+      "统计月份",
+      "月份",
+      "统计月",
+      "统计账期",
+      "报告期",
+      "账期"
+    ],
+    "content": "已确认的月度观察期，标准形式YYYY-MM。 类型：date。",
+    "handling": "需真实来源；不根据行序号虚构月份。与原始报表日期的自然月末规则区分。",
+    "source_positions": []
+  },
+  {
+    "id": "field_snapshot_date",
+    "title": "观察日期字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "报表日期",
+    "targets": [
+      "snapshot_date"
+    ],
+    "terms": [
+      "观察日期字段定义",
+      "field_snapshot_date",
+      "snapshot_date",
+      "观察日期",
+      "统计日期",
+      "截面日期",
+      "报表日期"
+    ],
+    "content": "快照的观察日期。原业务宽表报表日期用于抽取自然月末截面。 类型：date。",
+    "handling": "原列为报表日期时隔离非自然月末记录；其他已确认月度观察期按实际含义解释。",
+    "source_positions": [
+      1
+    ]
+  },
+  {
+    "id": "field_closing_dpd",
+    "title": "月末DPD字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "当前逾期天数",
+    "targets": [
+      "closing_dpd"
+    ],
+    "terms": [
+      "月末DPD字段定义",
+      "field_closing_dpd",
+      "closing_dpd",
+      "月末DPD",
+      "月末dpd",
+      "月末逾期天数",
+      "月末逾期日数",
+      "期末dpd",
+      "当前逾期天数"
+    ],
+    "content": "当前或期末逾期天数，是DPD阈值指标、期末分层及Vintage的依据。 类型：numeric。",
+    "handling": "需非负整数；缺失不代表0天；历史最大逾期天数不能替代当前DPD。",
+    "source_positions": [
+      84
+    ]
+  },
+  {
+    "id": "field_opening_dpd",
+    "title": "月初DPD字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "月初逾期天数",
+    "targets": [
+      "opening_dpd"
+    ],
+    "terms": [
+      "月初DPD字段定义",
+      "field_opening_dpd",
+      "opening_dpd",
+      "月初DPD",
+      "月初dpd",
+      "月初逾期天数",
+      "期初dpd"
+    ],
+    "content": "同一观察期月初逾期天数，用于固定起始客群和月初月末迁移。 类型：numeric。",
+    "handling": "不能以本月月末DPD替代；新放款只有真实期初状态才进入迁移。",
+    "source_positions": [
+      175
+    ]
+  },
+  {
+    "id": "field_closing_principal_balance",
+    "title": "未偿本金（元）字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "本金未收",
+    "targets": [
+      "closing_principal_balance"
+    ],
+    "terms": [
+      "未偿本金（元）字段定义",
+      "field_closing_principal_balance",
+      "closing_principal_balance",
+      "未偿本金（元）",
+      "月末本金",
+      "剩余本金",
+      "剩余本金_万元",
+      "本金余额",
+      "月末本金余额",
+      "本金未收"
+    ],
+    "content": "观察期末尚未偿还的本金，用于本金规模和本金风险占比。 类型：numeric。",
+    "handling": "不是原始融资金额，也不是仅逾期部分的本金；元和万元需确认倍率。",
+    "source_positions": [
+      107
+    ]
+  },
+  {
+    "id": "field_opening_overdue_amount",
+    "title": "月初逾期欠款字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "月初逾期欠款",
+    "targets": [
+      "opening_overdue_amount"
+    ],
+    "terms": [
+      "月初逾期欠款字段定义",
+      "field_opening_overdue_amount",
+      "opening_overdue_amount",
+      "月初逾期欠款"
+    ],
+    "content": "固定月初客群在月初的逾期欠款，是固定客群回收率的分母。 类型：numeric。",
+    "handling": "必须与对应月初欠款回收字段配对；不能用期末欠款或累计应收替代。",
+    "source_positions": []
+  },
+  {
+    "id": "field_recovered_opening_overdue_amount",
+    "title": "对应月初欠款回收字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "对应月初欠款回收",
+    "targets": [
+      "recovered_opening_overdue_amount"
+    ],
+    "terms": [
+      "对应月初欠款回收字段定义",
+      "field_recovered_opening_overdue_amount",
+      "recovered_opening_overdue_amount",
+      "对应月初欠款回收",
+      "月初欠款回收金额"
+    ],
+    "content": "本期回款中，明确归属于该合同月初欠款的回收金额。 类型：numeric。",
+    "handling": "累计已收总额和当期全部回款不能替代；对应回收不能超过月初欠款。",
+    "source_positions": []
+  },
+  {
+    "id": "field_channel",
+    "title": "渠道字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "渠道归属",
+    "targets": [
+      "channel"
+    ],
+    "terms": [
+      "渠道字段定义",
+      "field_channel",
+      "channel",
+      "渠道",
+      "获客渠道",
+      "渠道归属"
+    ],
+    "content": "观察期渠道归属，用于渠道筛选、风险比较及贡献分析。 类型：category。",
+    "handling": "Vintage使用放款月渠道归属；当前渠道变化不能改写批次原始属性。",
+    "source_positions": [
+      25
+    ]
+  },
+  {
+    "id": "field_region",
+    "title": "地区字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "划分大区",
+    "targets": [
+      "region"
+    ],
+    "terms": [
+      "地区字段定义",
+      "field_region",
+      "region",
+      "地区",
+      "区域",
+      "划分大区"
+    ],
+    "content": "观察期地区或划分大区，用于区域分组和筛选。 类型：category。",
+    "handling": "缺失分组可列为未知；Vintage按放款月属性筛选。",
+    "source_positions": [
+      26
+    ]
+  },
+  {
+    "id": "field_age",
+    "title": "年龄字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "当前年龄",
+    "targets": [
+      "age"
+    ],
+    "terms": [
+      "年龄字段定义",
+      "field_age",
+      "age",
+      "年龄",
+      "客户年龄",
+      "当前年龄"
+    ],
+    "content": "当前年龄，派生年龄段：≤24、25–34、35–44、45–54、55+。 类型：numeric。",
+    "handling": "需非负数且不超过120；缺失不推测。",
+    "source_positions": [
+      59
+    ]
+  },
+  {
+    "id": "field_industry",
+    "title": "行业字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "行业",
+    "targets": [
+      "industry"
+    ],
+    "terms": [
+      "行业字段定义",
+      "field_industry",
+      "industry",
+      "行业",
+      "客户行业"
+    ],
+    "content": "用户确认的行业属性，可用于原字段或适用维度的通用分析。 类型：category。",
+    "handling": "固定五页当前不自动增加行业组件；原186列宽表中的承租人工作行业按治理规则排除。",
+    "source_positions": []
+  },
+  {
+    "id": "field_education",
+    "title": "学历字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "学历",
+    "targets": [
+      "education"
+    ],
+    "terms": [
+      "学历字段定义",
+      "field_education",
+      "education",
+      "学历"
+    ],
+    "content": "用户确认的学历属性，可用于通用分析或支持的画像维度。 类型：category。",
+    "handling": "固定五页当前不自动增加学历组件；原宽表承租人学历按治理规则排除。",
+    "source_positions": []
+  },
+  {
+    "id": "field_vehicle_type",
+    "title": "车型字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "车辆类型",
+    "targets": [
+      "vehicle_type"
+    ],
+    "terms": [
+      "车型字段定义",
+      "field_vehicle_type",
+      "vehicle_type",
+      "车型",
+      "车辆类型"
+    ],
+    "content": "车辆类型，用于五页看板的车辆客群比较。 类型：category。",
+    "handling": "原宽表车辆类型保留；原宽表车型属于排除项，二者不能因同属车辆属性而混同。",
+    "source_positions": [
+      13
+    ]
+  },
+  {
+    "id": "field_dealer",
+    "title": "经销商字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "经销商",
+    "targets": [
+      "dealer"
+    ],
+    "terms": [
+      "经销商字段定义",
+      "field_dealer",
+      "dealer",
+      "经销商"
+    ],
+    "content": "用户确认的经销商维度，可用于支持的通用分析。 类型：category。",
+    "handling": "原186列宽表经销商名称等按治理规则排除；固定五页无经销商专页。",
+    "source_positions": []
+  },
+  {
+    "id": "field_collection_team",
+    "title": "催收组字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "催收组",
+    "targets": [
+      "collection_team"
+    ],
+    "terms": [
+      "催收组字段定义",
+      "field_collection_team",
+      "collection_team",
+      "催收组",
+      "催收小组"
+    ],
+    "content": "用户确认的催收小组维度，可用于支持的通用分析。 类型：category。",
+    "handling": "不能由委外机构或承诺标记推造催收团队与触达事件。",
+    "source_positions": []
+  },
+  {
+    "id": "field_currency",
+    "title": "币种字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "币种",
+    "targets": [
+      "currency"
+    ],
+    "terms": [
+      "币种字段定义",
+      "field_currency",
+      "currency",
+      "币种",
+      "货币"
+    ],
+    "content": "金额的币种。金额汇总要求当前范围币种一致且单位统一。 类型：category。",
+    "handling": "多币种不直接相加；不擅自进行汇率换算，配置币种需由用户核对。",
+    "source_positions": []
+  },
+  {
+    "id": "field_origination_month",
+    "title": "放款年月字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "放款年月",
+    "targets": [
+      "origination_month"
+    ],
+    "terms": [
+      "放款年月字段定义",
+      "field_origination_month",
+      "origination_month",
+      "放款年月"
+    ],
+    "content": "合同放款年月，用于确定Vintage放款批次。 类型：date。",
+    "handling": "MOB=观察月减放款月，放款月为MOB0；MOB不是DPD。",
+    "source_positions": [
+      21
+    ]
+  },
+  {
+    "id": "field_product",
+    "title": "产品名称字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "产品名称",
+    "targets": [
+      "product"
+    ],
+    "terms": [
+      "产品名称字段定义",
+      "field_product",
+      "product",
+      "产品名称"
+    ],
+    "content": "产品名称，用于产品客群分组和筛选。 类型：category。",
+    "handling": "不根据产品名称推断利率、期限或风险原因。",
+    "source_positions": [
+      47
+    ]
+  },
+  {
+    "id": "field_arrears",
+    "title": "逾期合计字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期合计",
+    "targets": [
+      "arrears"
+    ],
+    "terms": [
+      "逾期合计字段定义",
+      "field_arrears",
+      "arrears",
+      "逾期合计"
+    ],
+    "content": "观察期末逾期合计欠款。 类型：numeric。",
+    "handling": "不同于整份合同未偿本金；本版不以逾期租金或未收总额替代。",
+    "source_positions": [
+      109
+    ]
+  },
+  {
+    "id": "field_writeoff_date",
+    "title": "核销日期字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核销日期",
+    "targets": [
+      "writeoff_date"
+    ],
+    "terms": [
+      "核销日期字段定义",
+      "field_writeoff_date",
+      "writeoff_date",
+      "核销日期"
+    ],
+    "content": "核销发生日期，用于识别截至观察月已核销合同。 类型：date。",
+    "handling": "有效且不晚于观察月才进入核后汇总；不以核销发起日期替代。",
+    "source_positions": [
+      140
+    ]
+  },
+  {
+    "id": "field_post_writeoff_recovered",
+    "title": "核后回收总额（累计）字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核后回收总额（累计）",
+    "targets": [
+      "post_writeoff_recovered"
+    ],
+    "terms": [
+      "核后回收总额（累计）字段定义",
+      "field_post_writeoff_recovered",
+      "post_writeoff_recovered",
+      "核后回收总额（累计）"
+    ],
+    "content": "截至观察期的核后累计回收总额。 类型：numeric。",
+    "handling": "不同月份分别展示，不能跨月相加；不能以核后当日回收或核后本金回收代替总额。",
+    "source_positions": [
+      151
+    ]
+  },
+  {
+    "id": "field_assigned_date",
+    "title": "案件分配日期字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "案件分配日期",
+    "targets": [
+      "assigned_date"
+    ],
+    "terms": [
+      "案件分配日期字段定义",
+      "field_assigned_date",
+      "assigned_date",
+      "案件分配日期"
+    ],
+    "content": "案件分配日期，用于识别截至观察月的已分案合同。 类型：date。",
+    "handling": "有效且不晚于观察月；已分案存量不等于当月新增分案。",
+    "source_positions": [
+      163
+    ]
+  },
+  {
+    "id": "field_agency",
+    "title": "委外机构字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "委外机构",
+    "targets": [
+      "agency"
+    ],
+    "terms": [
+      "委外机构字段定义",
+      "field_agency",
+      "agency",
+      "委外机构"
+    ],
+    "content": "当前观察月的委外机构，用于已分案合同分布。 类型：category。",
+    "handling": "按观察月记录归属；不能据此推导完整委外变更事件。",
+    "source_positions": [
+      165
+    ]
+  },
+  {
+    "id": "field_promise",
+    "title": "是否承诺还款字段定义",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/data.py; risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否承诺还款",
+    "targets": [
+      "promise"
+    ],
+    "terms": [
+      "是否承诺还款字段定义",
+      "field_promise",
+      "promise",
+      "是否承诺还款"
+    ],
+    "content": "已分案合同是否承诺还款。接受是/否、1/0、Y/N。 类型：category。",
+    "handling": "未知标记不进入承诺率分母；承诺不等于履约兑现。",
+    "source_positions": [
+      167
+    ]
+  },
+  {
+    "id": "field_source_2",
+    "title": "系统源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "系统",
+    "targets": [],
+    "terms": [
+      "系统源字段治理",
+      "field_source_2",
+      "系统",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第2列，类别为报表与合同；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      2
+    ]
+  },
+  {
+    "id": "field_source_4",
+    "title": "承租人姓名源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人姓名",
+    "targets": [],
+    "terms": [
+      "承租人姓名源字段治理",
+      "field_source_4",
+      "承租人姓名",
+      "字段排除",
+      "字段治理",
+      "姓名"
+    ],
+    "content": "原186列业务宽表第4列，类别为报表与合同；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      4
+    ]
+  },
+  {
+    "id": "field_source_5",
+    "title": "合同流程状态源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "合同流程状态",
+    "targets": [],
+    "terms": [
+      "合同流程状态源字段治理",
+      "field_source_5",
+      "合同流程状态",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第5列，类别为报表与合同；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      5
+    ]
+  },
+  {
+    "id": "field_source_6",
+    "title": "合同状态（细分）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "合同状态（细分）",
+    "targets": [],
+    "terms": [
+      "合同状态（细分）源字段治理",
+      "field_source_6",
+      "合同状态（细分）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第6列，类别为报表与合同；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      6
+    ]
+  },
+  {
+    "id": "field_source_7",
+    "title": "合同状态源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "合同状态",
+    "targets": [],
+    "terms": [
+      "合同状态源字段治理",
+      "field_source_7",
+      "合同状态",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第7列，类别为报表与合同；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      7
+    ]
+  },
+  {
+    "id": "field_source_8",
+    "title": "是否零售源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否零售",
+    "targets": [],
+    "terms": [
+      "是否零售源字段治理",
+      "field_source_8",
+      "是否零售",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第8列，类别为报表与合同；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      8
+    ]
+  },
+  {
+    "id": "field_source_9",
+    "title": "业务类型源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "业务类型",
+    "targets": [],
+    "terms": [
+      "业务类型源字段治理",
+      "field_source_9",
+      "业务类型",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第9列，类别为报表与合同；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      9
+    ]
+  },
+  {
+    "id": "field_source_10",
+    "title": "业务分类源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "业务分类",
+    "targets": [],
+    "terms": [
+      "业务分类源字段治理",
+      "field_source_10",
+      "业务分类",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第10列，类别为报表与合同；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      10
+    ]
+  },
+  {
+    "id": "field_source_11",
+    "title": "乘用车分类源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "乘用车分类",
+    "targets": [],
+    "terms": [
+      "乘用车分类源字段治理",
+      "field_source_11",
+      "乘用车分类",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第11列，类别为车辆与担保；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      11
+    ]
+  },
+  {
+    "id": "field_source_12",
+    "title": "商业模式（调整）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "商业模式（调整）",
+    "targets": [],
+    "terms": [
+      "商业模式（调整）源字段治理",
+      "field_source_12",
+      "商业模式（调整）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第12列，类别为车辆与担保；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      12
+    ]
+  },
+  {
+    "id": "field_source_14",
+    "title": "是否重卡源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否重卡",
+    "targets": [],
+    "terms": [
+      "是否重卡源字段治理",
+      "field_source_14",
+      "是否重卡",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第14列，类别为车辆与担保；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      14
+    ]
+  },
+  {
+    "id": "field_source_15",
+    "title": "商用车担保期数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "商用车担保期数",
+    "targets": [],
+    "terms": [
+      "商用车担保期数源字段治理",
+      "field_source_15",
+      "商用车担保期数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第15列，类别为车辆与担保；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      15
+    ]
+  },
+  {
+    "id": "field_source_16",
+    "title": "商用车担保期数_已确认源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "商用车担保期数_已确认",
+    "targets": [],
+    "terms": [
+      "商用车担保期数_已确认源字段治理",
+      "field_source_16",
+      "商用车担保期数_已确认",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第16列，类别为车辆与担保；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      16
+    ]
+  },
+  {
+    "id": "field_source_17",
+    "title": "商用车担保状态源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "商用车担保状态",
+    "targets": [],
+    "terms": [
+      "商用车担保状态源字段治理",
+      "field_source_17",
+      "商用车担保状态",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第17列，类别为车辆与担保；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      17
+    ]
+  },
+  {
+    "id": "field_source_18",
+    "title": "是否经销商运营源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否经销商运营",
+    "targets": [],
+    "terms": [
+      "是否经销商运营源字段治理",
+      "field_source_18",
+      "是否经销商运营",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第18列，类别为车辆与担保；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      18
+    ]
+  },
+  {
+    "id": "field_source_19",
+    "title": "收车次数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "收车次数",
+    "targets": [],
+    "terms": [
+      "收车次数源字段治理",
+      "field_source_19",
+      "收车次数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第19列，类别为车辆与担保；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      19
+    ]
+  },
+  {
+    "id": "field_source_20",
+    "title": "债权债务日期源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "债权债务日期",
+    "targets": [],
+    "terms": [
+      "债权债务日期源字段治理",
+      "field_source_20",
+      "债权债务日期",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第20列，类别为合同事件与批次；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      20
+    ]
+  },
+  {
+    "id": "field_source_22",
+    "title": "合同到期日源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "合同到期日",
+    "targets": [],
+    "terms": [
+      "合同到期日源字段治理",
+      "field_source_22",
+      "合同到期日",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第22列，类别为合同事件与批次；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      22
+    ]
+  },
+  {
+    "id": "field_source_23",
+    "title": "合同结清日源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "合同结清日",
+    "targets": [],
+    "terms": [
+      "合同结清日源字段治理",
+      "field_source_23",
+      "合同结清日",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第23列，类别为合同事件与批次；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      23
+    ]
+  },
+  {
+    "id": "field_source_24",
+    "title": "反起租完成日期源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "反起租完成日期",
+    "targets": [],
+    "terms": [
+      "反起租完成日期源字段治理",
+      "field_source_24",
+      "反起租完成日期",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第24列，类别为合同事件与批次；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      24
+    ]
+  },
+  {
+    "id": "field_source_27",
+    "title": "经销商名称源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "经销商名称",
+    "targets": [],
+    "terms": [
+      "经销商名称源字段治理",
+      "field_source_27",
+      "经销商名称",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第27列，类别为渠道与联租；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      27
+    ]
+  },
+  {
+    "id": "field_source_28",
+    "title": "经销商省份源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "经销商省份",
+    "targets": [],
+    "terms": [
+      "经销商省份源字段治理",
+      "field_source_28",
+      "经销商省份",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第28列，类别为渠道与联租；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      28
+    ]
+  },
+  {
+    "id": "field_source_29",
+    "title": "经销商的城市源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "经销商的城市",
+    "targets": [],
+    "terms": [
+      "经销商的城市源字段治理",
+      "field_source_29",
+      "经销商的城市",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第29列，类别为渠道与联租；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      29
+    ]
+  },
+  {
+    "id": "field_source_30",
+    "title": "是否联合租赁源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否联合租赁",
+    "targets": [],
+    "terms": [
+      "是否联合租赁源字段治理",
+      "field_source_30",
+      "是否联合租赁",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第30列，类别为渠道与联租；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      30
+    ]
+  },
+  {
+    "id": "field_source_31",
+    "title": "联合方源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "联合方",
+    "targets": [],
+    "terms": [
+      "联合方源字段治理",
+      "field_source_31",
+      "联合方",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第31列，类别为渠道与联租；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      31
+    ]
+  },
+  {
+    "id": "field_source_32",
+    "title": "联租比例（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "联租比例（智慧）",
+    "targets": [],
+    "terms": [
+      "联租比例（智慧）源字段治理",
+      "field_source_32",
+      "联租比例（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第32列，类别为渠道与联租；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      32
+    ]
+  },
+  {
+    "id": "field_source_33",
+    "title": "购置价源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "购置价",
+    "targets": [],
+    "terms": [
+      "购置价源字段治理",
+      "field_source_33",
+      "购置价",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第33列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      33
+    ]
+  },
+  {
+    "id": "field_source_34",
+    "title": "租赁总价款源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "租赁总价款",
+    "targets": [],
+    "terms": [
+      "租赁总价款源字段治理",
+      "field_source_34",
+      "租赁总价款",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第34列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      34
+    ]
+  },
+  {
+    "id": "field_source_35",
+    "title": "融资金额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "融资金额",
+    "targets": [],
+    "terms": [
+      "融资金额源字段治理",
+      "field_source_35",
+      "融资金额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第35列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。 发放时融资规模不能替代期末本金未收。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      35
+    ]
+  },
+  {
+    "id": "field_source_36",
+    "title": "融资金额（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "融资金额（智慧）",
+    "targets": [],
+    "terms": [
+      "融资金额（智慧）源字段治理",
+      "field_source_36",
+      "融资金额（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第36列，类别为融资与产品；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      36
+    ]
+  },
+  {
+    "id": "field_source_37",
+    "title": "利息总额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "利息总额",
+    "targets": [],
+    "terms": [
+      "利息总额源字段治理",
+      "field_source_37",
+      "利息总额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第37列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      37
+    ]
+  },
+  {
+    "id": "field_source_38",
+    "title": "首付款源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "首付款",
+    "targets": [],
+    "terms": [
+      "首付款源字段治理",
+      "field_source_38",
+      "首付款",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第38列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      38
+    ]
+  },
+  {
+    "id": "field_source_39",
+    "title": "首付比例源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "首付比例",
+    "targets": [],
+    "terms": [
+      "首付比例源字段治理",
+      "field_source_39",
+      "首付比例",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第39列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      39
+    ]
+  },
+  {
+    "id": "field_source_40",
+    "title": "LTV 首付比例源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "LTV 首付比例",
+    "targets": [],
+    "terms": [
+      "LTV 首付比例源字段治理",
+      "field_source_40",
+      "LTV 首付比例",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第40列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      40
+    ]
+  },
+  {
+    "id": "field_source_41",
+    "title": "租赁期限源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "租赁期限",
+    "targets": [],
+    "terms": [
+      "租赁期限源字段治理",
+      "field_source_41",
+      "租赁期限",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第41列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      41
+    ]
+  },
+  {
+    "id": "field_source_42",
+    "title": "每期还款日源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "每期还款日",
+    "targets": [],
+    "terms": [
+      "每期还款日源字段治理",
+      "field_source_42",
+      "每期还款日",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第42列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      42
+    ]
+  },
+  {
+    "id": "field_source_43",
+    "title": "第一阶段月供源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "第一阶段月供",
+    "targets": [],
+    "terms": [
+      "第一阶段月供源字段治理",
+      "field_source_43",
+      "第一阶段月供",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第43列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      43
+    ]
+  },
+  {
+    "id": "field_source_44",
+    "title": "第二阶段月供源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "第二阶段月供",
+    "targets": [],
+    "terms": [
+      "第二阶段月供源字段治理",
+      "field_source_44",
+      "第二阶段月供",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第44列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      44
+    ]
+  },
+  {
+    "id": "field_source_45",
+    "title": "第三阶段月供源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "第三阶段月供",
+    "targets": [],
+    "terms": [
+      "第三阶段月供源字段治理",
+      "field_source_45",
+      "第三阶段月供",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第45列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      45
+    ]
+  },
+  {
+    "id": "field_source_46",
+    "title": "产品利率源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "产品利率",
+    "targets": [],
+    "terms": [
+      "产品利率源字段治理",
+      "field_source_46",
+      "产品利率",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第46列，类别为融资与产品；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      46
+    ]
+  },
+  {
+    "id": "field_source_48",
+    "title": "品牌源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "品牌",
+    "targets": [],
+    "terms": [
+      "品牌源字段治理",
+      "field_source_48",
+      "品牌",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第48列，类别为车辆属性；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      48
+    ]
+  },
+  {
+    "id": "field_source_49",
+    "title": "车系源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "车系",
+    "targets": [],
+    "terms": [
+      "车系源字段治理",
+      "field_source_49",
+      "车系",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第49列，类别为车辆属性；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      49
+    ]
+  },
+  {
+    "id": "field_source_50",
+    "title": "车型源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "车型",
+    "targets": [],
+    "terms": [
+      "车型源字段治理",
+      "field_source_50",
+      "车型",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第50列，类别为车辆属性；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      50
+    ]
+  },
+  {
+    "id": "field_source_51",
+    "title": "车辆属性源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "车辆属性",
+    "targets": [],
+    "terms": [
+      "车辆属性源字段治理",
+      "field_source_51",
+      "车辆属性",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第51列，类别为车辆属性；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      51
+    ]
+  },
+  {
+    "id": "field_source_53",
+    "title": "还款银行源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "还款银行",
+    "targets": [],
+    "terms": [
+      "还款银行源字段治理",
+      "field_source_53",
+      "还款银行",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第53列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      53
+    ]
+  },
+  {
+    "id": "field_source_54",
+    "title": "还款卡号源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "还款卡号",
+    "targets": [],
+    "terms": [
+      "还款卡号源字段治理",
+      "field_source_54",
+      "还款卡号",
+      "字段排除",
+      "字段治理",
+      "银行卡号",
+      "银行卡"
+    ],
+    "content": "原186列业务宽表第54列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      54
+    ]
+  },
+  {
+    "id": "field_source_55",
+    "title": "承租人性别源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人性别",
+    "targets": [],
+    "terms": [
+      "承租人性别源字段治理",
+      "field_source_55",
+      "承租人性别",
+      "字段排除",
+      "字段治理",
+      "性别"
+    ],
+    "content": "原186列业务宽表第55列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      55
+    ]
+  },
+  {
+    "id": "field_source_56",
+    "title": "承租人电话源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人电话",
+    "targets": [],
+    "terms": [
+      "承租人电话源字段治理",
+      "field_source_56",
+      "承租人电话",
+      "字段排除",
+      "字段治理",
+      "电话",
+      "手机号",
+      "电话号码"
+    ],
+    "content": "原186列业务宽表第56列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      56
+    ]
+  },
+  {
+    "id": "field_source_57",
+    "title": "承租人身份证号源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人身份证号",
+    "targets": [],
+    "terms": [
+      "承租人身份证号源字段治理",
+      "field_source_57",
+      "承租人身份证号",
+      "字段排除",
+      "字段治理",
+      "身份证号",
+      "身份证",
+      "证件号码"
+    ],
+    "content": "原186列业务宽表第57列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      57
+    ]
+  },
+  {
+    "id": "field_source_58",
+    "title": "出生年月源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "出生年月",
+    "targets": [],
+    "terms": [
+      "出生年月源字段治理",
+      "field_source_58",
+      "出生年月",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第58列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      58
+    ]
+  },
+  {
+    "id": "field_source_60",
+    "title": "承租人年龄源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人年龄",
+    "targets": [],
+    "terms": [
+      "承租人年龄源字段治理",
+      "field_source_60",
+      "承租人年龄",
+      "字段排除",
+      "字段治理",
+      "年龄"
+    ],
+    "content": "原186列业务宽表第60列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      60
+    ]
+  },
+  {
+    "id": "field_source_61",
+    "title": "承租人学历源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人学历",
+    "targets": [],
+    "terms": [
+      "承租人学历源字段治理",
+      "field_source_61",
+      "承租人学历",
+      "字段排除",
+      "字段治理",
+      "学历"
+    ],
+    "content": "原186列业务宽表第61列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      61
+    ]
+  },
+  {
+    "id": "field_source_62",
+    "title": "承租人工作年限源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人工作年限",
+    "targets": [],
+    "terms": [
+      "承租人工作年限源字段治理",
+      "field_source_62",
+      "承租人工作年限",
+      "字段排除",
+      "字段治理",
+      "工作年限"
+    ],
+    "content": "原186列业务宽表第62列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      62
+    ]
+  },
+  {
+    "id": "field_source_63",
+    "title": "承租人工作行业源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人工作行业",
+    "targets": [],
+    "terms": [
+      "承租人工作行业源字段治理",
+      "field_source_63",
+      "承租人工作行业",
+      "字段排除",
+      "字段治理",
+      "工作行业"
+    ],
+    "content": "原186列业务宽表第63列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      63
+    ]
+  },
+  {
+    "id": "field_source_64",
+    "title": "承租人工作性质源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人工作性质",
+    "targets": [],
+    "terms": [
+      "承租人工作性质源字段治理",
+      "field_source_64",
+      "承租人工作性质",
+      "字段排除",
+      "字段治理",
+      "工作性质"
+    ],
+    "content": "原186列业务宽表第64列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      64
+    ]
+  },
+  {
+    "id": "field_source_65",
+    "title": "承租人月收入源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人月收入",
+    "targets": [],
+    "terms": [
+      "承租人月收入源字段治理",
+      "field_source_65",
+      "承租人月收入",
+      "字段排除",
+      "字段治理",
+      "月收入"
+    ],
+    "content": "原186列业务宽表第65列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      65
+    ]
+  },
+  {
+    "id": "field_source_66",
+    "title": "承租人婚姻状况源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人婚姻状况",
+    "targets": [],
+    "terms": [
+      "承租人婚姻状况源字段治理",
+      "field_source_66",
+      "承租人婚姻状况",
+      "字段排除",
+      "字段治理",
+      "婚姻状况"
+    ],
+    "content": "原186列业务宽表第66列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      66
+    ]
+  },
+  {
+    "id": "field_source_67",
+    "title": "承租人住房情况源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人住房情况",
+    "targets": [],
+    "terms": [
+      "承租人住房情况源字段治理",
+      "field_source_67",
+      "承租人住房情况",
+      "字段排除",
+      "字段治理",
+      "住房情况"
+    ],
+    "content": "原186列业务宽表第67列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      67
+    ]
+  },
+  {
+    "id": "field_source_68",
+    "title": "承租人购车目的源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "承租人购车目的",
+    "targets": [],
+    "terms": [
+      "承租人购车目的源字段治理",
+      "field_source_68",
+      "承租人购车目的",
+      "字段排除",
+      "字段治理",
+      "购车目的"
+    ],
+    "content": "原186列业务宽表第68列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      68
+    ]
+  },
+  {
+    "id": "field_source_69",
+    "title": "现居住地址源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "现居住地址",
+    "targets": [],
+    "terms": [
+      "现居住地址源字段治理",
+      "field_source_69",
+      "现居住地址",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第69列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      69
+    ]
+  },
+  {
+    "id": "field_source_70",
+    "title": "户籍省份源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "户籍省份",
+    "targets": [],
+    "terms": [
+      "户籍省份源字段治理",
+      "field_source_70",
+      "户籍省份",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第70列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      70
+    ]
+  },
+  {
+    "id": "field_source_71",
+    "title": "户籍城市源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "户籍城市",
+    "targets": [],
+    "terms": [
+      "户籍城市源字段治理",
+      "field_source_71",
+      "户籍城市",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第71列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      71
+    ]
+  },
+  {
+    "id": "field_source_72",
+    "title": "户籍区县源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "户籍区县",
+    "targets": [],
+    "terms": [
+      "户籍区县源字段治理",
+      "field_source_72",
+      "户籍区县",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第72列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      72
+    ]
+  },
+  {
+    "id": "field_source_73",
+    "title": "户籍地址源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "户籍地址",
+    "targets": [],
+    "terms": [
+      "户籍地址源字段治理",
+      "field_source_73",
+      "户籍地址",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第73列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      73
+    ]
+  },
+  {
+    "id": "field_source_74",
+    "title": "客户归属地 (省)源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "客户归属地 (省)",
+    "targets": [],
+    "terms": [
+      "客户归属地 (省)源字段治理",
+      "field_source_74",
+      "客户归属地 (省)",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第74列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      74
+    ]
+  },
+  {
+    "id": "field_source_75",
+    "title": "是否异地客户源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否异地客户",
+    "targets": [],
+    "terms": [
+      "是否异地客户源字段治理",
+      "field_source_75",
+      "是否异地客户",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第75列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      75
+    ]
+  },
+  {
+    "id": "field_source_76",
+    "title": "担保人姓名 / 担保人源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "担保人姓名 / 担保人",
+    "targets": [],
+    "terms": [
+      "担保人姓名 / 担保人源字段治理",
+      "field_source_76",
+      "担保人姓名 / 担保人",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第76列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      76
+    ]
+  },
+  {
+    "id": "field_source_77",
+    "title": "车架号源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "车架号",
+    "targets": [],
+    "terms": [
+      "车架号源字段治理",
+      "field_source_77",
+      "车架号",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第77列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      77
+    ]
+  },
+  {
+    "id": "field_source_78",
+    "title": "车牌号源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "车牌号",
+    "targets": [],
+    "terms": [
+      "车牌号源字段治理",
+      "field_source_78",
+      "车牌号",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第78列，类别为客户与敏感标识；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      78
+    ]
+  },
+  {
+    "id": "field_source_79",
+    "title": "提前结清总额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "提前结清总额",
+    "targets": [],
+    "terms": [
+      "提前结清总额源字段治理",
+      "field_source_79",
+      "提前结清总额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第79列，类别为提前结清；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      79
+    ]
+  },
+  {
+    "id": "field_source_80",
+    "title": "提前结清总额（减免违约金）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "提前结清总额（减免违约金）",
+    "targets": [],
+    "terms": [
+      "提前结清总额（减免违约金）源字段治理",
+      "field_source_80",
+      "提前结清总额（减免违约金）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第80列，类别为提前结清；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      80
+    ]
+  },
+  {
+    "id": "field_source_81",
+    "title": "提前结清本金源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "提前结清本金",
+    "targets": [],
+    "terms": [
+      "提前结清本金源字段治理",
+      "field_source_81",
+      "提前结清本金",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第81列，类别为提前结清；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      81
+    ]
+  },
+  {
+    "id": "field_source_82",
+    "title": "提前结清利息源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "提前结清利息",
+    "targets": [],
+    "terms": [
+      "提前结清利息源字段治理",
+      "field_source_82",
+      "提前结清利息",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第82列，类别为提前结清；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      82
+    ]
+  },
+  {
+    "id": "field_source_83",
+    "title": "提前结清违约金源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "提前结清违约金",
+    "targets": [],
+    "terms": [
+      "提前结清违约金源字段治理",
+      "field_source_83",
+      "提前结清违约金",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第83列，类别为提前结清；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      83
+    ]
+  },
+  {
+    "id": "field_source_85",
+    "title": "当前逾期期数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "当前逾期期数",
+    "targets": [],
+    "terms": [
+      "当前逾期期数源字段治理",
+      "field_source_85",
+      "当前逾期期数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第85列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      85
+    ]
+  },
+  {
+    "id": "field_source_86",
+    "title": "当前逾期阶段源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "当前逾期阶段",
+    "targets": [],
+    "terms": [
+      "当前逾期阶段源字段治理",
+      "field_source_86",
+      "当前逾期阶段",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第86列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      86
+    ]
+  },
+  {
+    "id": "field_source_87",
+    "title": "应还期数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "应还期数",
+    "targets": [],
+    "terms": [
+      "应还期数源字段治理",
+      "field_source_87",
+      "应还期数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第87列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      87
+    ]
+  },
+  {
+    "id": "field_source_88",
+    "title": "已还期数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "已还期数",
+    "targets": [],
+    "terms": [
+      "已还期数源字段治理",
+      "field_source_88",
+      "已还期数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第88列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      88
+    ]
+  },
+  {
+    "id": "field_source_89",
+    "title": "历史最大逾期天数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "历史最大逾期天数",
+    "targets": [],
+    "terms": [
+      "历史最大逾期天数源字段治理",
+      "field_source_89",
+      "历史最大逾期天数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第89列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      89
+    ]
+  },
+  {
+    "id": "field_source_90",
+    "title": "历史累计逾期天数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "历史累计逾期天数",
+    "targets": [],
+    "terms": [
+      "历史累计逾期天数源字段治理",
+      "field_source_90",
+      "历史累计逾期天数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第90列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      90
+    ]
+  },
+  {
+    "id": "field_source_91",
+    "title": "历史累计逾期期数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "历史累计逾期期数",
+    "targets": [],
+    "terms": [
+      "历史累计逾期期数源字段治理",
+      "field_source_91",
+      "历史累计逾期期数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第91列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      91
+    ]
+  },
+  {
+    "id": "field_source_92",
+    "title": "最近 12 个月最大逾期天数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "最近 12 个月最大逾期天数",
+    "targets": [],
+    "terms": [
+      "最近 12 个月最大逾期天数源字段治理",
+      "field_source_92",
+      "最近 12 个月最大逾期天数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第92列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      92
+    ]
+  },
+  {
+    "id": "field_source_93",
+    "title": "最近 3 个月最大逾期天数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "最近 3 个月最大逾期天数",
+    "targets": [],
+    "terms": [
+      "最近 3 个月最大逾期天数源字段治理",
+      "field_source_93",
+      "最近 3 个月最大逾期天数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第93列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      93
+    ]
+  },
+  {
+    "id": "field_source_94",
+    "title": "账期源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "账期",
+    "targets": [],
+    "terms": [
+      "账期源字段治理",
+      "field_source_94",
+      "账期",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第94列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      94
+    ]
+  },
+  {
+    "id": "field_source_95",
+    "title": "首 3 期逾期 30+源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "首 3 期逾期 30+",
+    "targets": [],
+    "terms": [
+      "首 3 期逾期 30+源字段治理",
+      "field_source_95",
+      "首 3 期逾期 30+",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第95列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      95
+    ]
+  },
+  {
+    "id": "field_source_96",
+    "title": "影响月底 30 + 案件源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "影响月底 30 + 案件",
+    "targets": [],
+    "terms": [
+      "影响月底 30 + 案件源字段治理",
+      "field_source_96",
+      "影响月底 30 + 案件",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第96列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      96
+    ]
+  },
+  {
+    "id": "field_source_97",
+    "title": "影响月底 60 + 案件源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "影响月底 60 + 案件",
+    "targets": [],
+    "terms": [
+      "影响月底 60 + 案件源字段治理",
+      "field_source_97",
+      "影响月底 60 + 案件",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第97列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      97
+    ]
+  },
+  {
+    "id": "field_source_98",
+    "title": "影响月底 180 + 案件源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "影响月底 180 + 案件",
+    "targets": [],
+    "terms": [
+      "影响月底 180 + 案件源字段治理",
+      "field_source_98",
+      "影响月底 180 + 案件",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第98列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      98
+    ]
+  },
+  {
+    "id": "field_source_99",
+    "title": "是否失联源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否失联",
+    "targets": [],
+    "terms": [
+      "是否失联源字段治理",
+      "field_source_99",
+      "是否失联",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第99列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      99
+    ]
+  },
+  {
+    "id": "field_source_100",
+    "title": "前一天是否影响 60 + 案件源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "前一天是否影响 60 + 案件",
+    "targets": [],
+    "terms": [
+      "前一天是否影响 60 + 案件源字段治理",
+      "field_source_100",
+      "前一天是否影响 60 + 案件",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第100列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      100
+    ]
+  },
+  {
+    "id": "field_source_101",
+    "title": "前一日的逾期阶段源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "前一日的逾期阶段",
+    "targets": [],
+    "terms": [
+      "前一日的逾期阶段源字段治理",
+      "field_source_101",
+      "前一日的逾期阶段",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第101列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      101
+    ]
+  },
+  {
+    "id": "field_source_102",
+    "title": "前一天逾期阶段变化源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "前一天逾期阶段变化",
+    "targets": [],
+    "terms": [
+      "前一天逾期阶段变化源字段治理",
+      "field_source_102",
+      "前一天逾期阶段变化",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第102列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      102
+    ]
+  },
+  {
+    "id": "field_source_103",
+    "title": "前一日的本金未收源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "前一日的本金未收",
+    "targets": [],
+    "terms": [
+      "前一日的本金未收源字段治理",
+      "field_source_103",
+      "前一日的本金未收",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第103列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      103
+    ]
+  },
+  {
+    "id": "field_source_104",
+    "title": "首逾期数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "首逾期数",
+    "targets": [],
+    "terms": [
+      "首逾期数源字段治理",
+      "field_source_104",
+      "首逾期数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第104列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      104
+    ]
+  },
+  {
+    "id": "field_source_105",
+    "title": "首逾期数（当前逾期）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "首逾期数（当前逾期）",
+    "targets": [],
+    "terms": [
+      "首逾期数（当前逾期）源字段治理",
+      "field_source_105",
+      "首逾期数（当前逾期）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第105列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      105
+    ]
+  },
+  {
+    "id": "field_source_106",
+    "title": "历史逾期标识源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "历史逾期标识",
+    "targets": [],
+    "terms": [
+      "历史逾期标识源字段治理",
+      "field_source_106",
+      "历史逾期标识",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第106列，类别为逾期与历史标记；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      106
+    ]
+  },
+  {
+    "id": "field_source_108",
+    "title": "本金未收（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "本金未收（智慧）",
+    "targets": [],
+    "terms": [
+      "本金未收（智慧）源字段治理",
+      "field_source_108",
+      "本金未收（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第108列，类别为本金与应收欠款；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      108
+    ]
+  },
+  {
+    "id": "field_source_110",
+    "title": "逾期租金源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期租金",
+    "targets": [],
+    "terms": [
+      "逾期租金源字段治理",
+      "field_source_110",
+      "逾期租金",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第110列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      110
+    ]
+  },
+  {
+    "id": "field_source_111",
+    "title": "逾期本金源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期本金",
+    "targets": [],
+    "terms": [
+      "逾期本金源字段治理",
+      "field_source_111",
+      "逾期本金",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第111列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      111
+    ]
+  },
+  {
+    "id": "field_source_112",
+    "title": "逾期利息源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期利息",
+    "targets": [],
+    "terms": [
+      "逾期利息源字段治理",
+      "field_source_112",
+      "逾期利息",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第112列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      112
+    ]
+  },
+  {
+    "id": "field_source_113",
+    "title": "逾期罚息源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期罚息",
+    "targets": [],
+    "terms": [
+      "逾期罚息源字段治理",
+      "field_source_113",
+      "逾期罚息",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第113列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      113
+    ]
+  },
+  {
+    "id": "field_source_114",
+    "title": "逾期租金（含留购金）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期租金（含留购金）",
+    "targets": [],
+    "terms": [
+      "逾期租金（含留购金）源字段治理",
+      "field_source_114",
+      "逾期租金（含留购金）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第114列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      114
+    ]
+  },
+  {
+    "id": "field_source_115",
+    "title": "逾期合计（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期合计（智慧）",
+    "targets": [],
+    "terms": [
+      "逾期合计（智慧）源字段治理",
+      "field_source_115",
+      "逾期合计（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第115列，类别为本金与应收欠款；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      115
+    ]
+  },
+  {
+    "id": "field_source_116",
+    "title": "逾期租金（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期租金（智慧）",
+    "targets": [],
+    "terms": [
+      "逾期租金（智慧）源字段治理",
+      "field_source_116",
+      "逾期租金（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第116列，类别为本金与应收欠款；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      116
+    ]
+  },
+  {
+    "id": "field_source_117",
+    "title": "逾期本金（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期本金（智慧）",
+    "targets": [],
+    "terms": [
+      "逾期本金（智慧）源字段治理",
+      "field_source_117",
+      "逾期本金（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第117列，类别为本金与应收欠款；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      117
+    ]
+  },
+  {
+    "id": "field_source_118",
+    "title": "逾期利息（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期利息（智慧）",
+    "targets": [],
+    "terms": [
+      "逾期利息（智慧）源字段治理",
+      "field_source_118",
+      "逾期利息（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第118列，类别为本金与应收欠款；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      118
+    ]
+  },
+  {
+    "id": "field_source_119",
+    "title": "逾期罚息（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "逾期罚息（智慧）",
+    "targets": [],
+    "terms": [
+      "逾期罚息（智慧）源字段治理",
+      "field_source_119",
+      "逾期罚息（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第119列，类别为本金与应收欠款；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      119
+    ]
+  },
+  {
+    "id": "field_source_120",
+    "title": "当前最早期逾期未收总额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "当前最早期逾期未收总额",
+    "targets": [],
+    "terms": [
+      "当前最早期逾期未收总额源字段治理",
+      "field_source_120",
+      "当前最早期逾期未收总额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第120列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      120
+    ]
+  },
+  {
+    "id": "field_source_121",
+    "title": "未收总额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "未收总额",
+    "targets": [],
+    "terms": [
+      "未收总额源字段治理",
+      "field_source_121",
+      "未收总额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第121列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      121
+    ]
+  },
+  {
+    "id": "field_source_122",
+    "title": "租金未收源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "租金未收",
+    "targets": [],
+    "terms": [
+      "租金未收源字段治理",
+      "field_source_122",
+      "租金未收",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第122列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      122
+    ]
+  },
+  {
+    "id": "field_source_123",
+    "title": "租金未收（含留购金）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "租金未收（含留购金）",
+    "targets": [],
+    "terms": [
+      "租金未收（含留购金）源字段治理",
+      "field_source_123",
+      "租金未收（含留购金）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第123列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      123
+    ]
+  },
+  {
+    "id": "field_source_124",
+    "title": "租金未收（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "租金未收（智慧）",
+    "targets": [],
+    "terms": [
+      "租金未收（智慧）源字段治理",
+      "field_source_124",
+      "租金未收（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第124列，类别为本金与应收欠款；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      124
+    ]
+  },
+  {
+    "id": "field_source_125",
+    "title": "租金未收（智慧含留购金）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "租金未收（智慧含留购金）",
+    "targets": [],
+    "terms": [
+      "租金未收（智慧含留购金）源字段治理",
+      "field_source_125",
+      "租金未收（智慧含留购金）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第125列，类别为本金与应收欠款；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      125
+    ]
+  },
+  {
+    "id": "field_source_126",
+    "title": "留购金源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "留购金",
+    "targets": [],
+    "terms": [
+      "留购金源字段治理",
+      "field_source_126",
+      "留购金",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第126列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      126
+    ]
+  },
+  {
+    "id": "field_source_127",
+    "title": "客户余额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "客户余额",
+    "targets": [],
+    "terms": [
+      "客户余额源字段治理",
+      "field_source_127",
+      "客户余额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第127列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      127
+    ]
+  },
+  {
+    "id": "field_source_128",
+    "title": "客户保证金源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "客户保证金",
+    "targets": [],
+    "terms": [
+      "客户保证金源字段治理",
+      "field_source_128",
+      "客户保证金",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第128列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      128
+    ]
+  },
+  {
+    "id": "field_source_129",
+    "title": "剩余待结转销项源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "剩余待结转销项",
+    "targets": [],
+    "terms": [
+      "剩余待结转销项源字段治理",
+      "field_source_129",
+      "剩余待结转销项",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第129列，类别为本金与应收欠款；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      129
+    ]
+  },
+  {
+    "id": "field_source_130",
+    "title": "租金已收源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "租金已收",
+    "targets": [],
+    "terms": [
+      "租金已收源字段治理",
+      "field_source_130",
+      "租金已收",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第130列，类别为回款与赔付；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。 总回款不能替代对应月初欠款回收。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      130
+    ]
+  },
+  {
+    "id": "field_source_131",
+    "title": "租金已收（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "租金已收（智慧）",
+    "targets": [],
+    "terms": [
+      "租金已收（智慧）源字段治理",
+      "field_source_131",
+      "租金已收（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第131列，类别为回款与赔付；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      131
+    ]
+  },
+  {
+    "id": "field_source_132",
+    "title": "累计已收总额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "累计已收总额",
+    "targets": [],
+    "terms": [
+      "累计已收总额源字段治理",
+      "field_source_132",
+      "累计已收总额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第132列，类别为回款与赔付；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。 总回款不能替代对应月初欠款回收。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      132
+    ]
+  },
+  {
+    "id": "field_source_133",
+    "title": "累计已收总额（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "累计已收总额（智慧）",
+    "targets": [],
+    "terms": [
+      "累计已收总额（智慧）源字段治理",
+      "field_source_133",
+      "累计已收总额（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第133列，类别为回款与赔付；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      133
+    ]
+  },
+  {
+    "id": "field_source_134",
+    "title": "当日已收总额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "当日已收总额",
+    "targets": [],
+    "terms": [
+      "当日已收总额源字段治理",
+      "field_source_134",
+      "当日已收总额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第134列，类别为回款与赔付；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。 总回款不能替代对应月初欠款回收。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      134
+    ]
+  },
+  {
+    "id": "field_source_135",
+    "title": "当日已收总额（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "当日已收总额（智慧）",
+    "targets": [],
+    "terms": [
+      "当日已收总额（智慧）源字段治理",
+      "field_source_135",
+      "当日已收总额（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第135列，类别为回款与赔付；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      135
+    ]
+  },
+  {
+    "id": "field_source_136",
+    "title": "赔付日期源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "赔付日期",
+    "targets": [],
+    "terms": [
+      "赔付日期源字段治理",
+      "field_source_136",
+      "赔付日期",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第136列，类别为回款与赔付；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      136
+    ]
+  },
+  {
+    "id": "field_source_137",
+    "title": "赔付金额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "赔付金额",
+    "targets": [],
+    "terms": [
+      "赔付金额源字段治理",
+      "field_source_137",
+      "赔付金额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第137列，类别为回款与赔付；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      137
+    ]
+  },
+  {
+    "id": "field_source_138",
+    "title": "是否资产处置源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否资产处置",
+    "targets": [],
+    "terms": [
+      "是否资产处置源字段治理",
+      "field_source_138",
+      "是否资产处置",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第138列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      138
+    ]
+  },
+  {
+    "id": "field_source_139",
+    "title": "核销发起日期源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核销发起日期",
+    "targets": [],
+    "terms": [
+      "核销发起日期源字段治理",
+      "field_source_139",
+      "核销发起日期",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第139列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      139
+    ]
+  },
+  {
+    "id": "field_source_141",
+    "title": "核销年月源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核销年月",
+    "targets": [],
+    "terms": [
+      "核销年月源字段治理",
+      "field_source_141",
+      "核销年月",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第141列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      141
+    ]
+  },
+  {
+    "id": "field_source_142",
+    "title": "核销金额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核销金额",
+    "targets": [],
+    "terms": [
+      "核销金额源字段治理",
+      "field_source_142",
+      "核销金额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第142列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      142
+    ]
+  },
+  {
+    "id": "field_source_143",
+    "title": "提交坏账核销时的未收金额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "提交坏账核销时的未收金额",
+    "targets": [],
+    "terms": [
+      "提交坏账核销时的未收金额源字段治理",
+      "field_source_143",
+      "提交坏账核销时的未收金额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第143列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      143
+    ]
+  },
+  {
+    "id": "field_source_144",
+    "title": "提交坏账核销时的逾期金额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "提交坏账核销时的逾期金额",
+    "targets": [],
+    "terms": [
+      "提交坏账核销时的逾期金额源字段治理",
+      "field_source_144",
+      "提交坏账核销时的逾期金额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第144列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      144
+    ]
+  },
+  {
+    "id": "field_source_145",
+    "title": "核销批次号源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核销批次号",
+    "targets": [],
+    "terms": [
+      "核销批次号源字段治理",
+      "field_source_145",
+      "核销批次号",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第145列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      145
+    ]
+  },
+  {
+    "id": "field_source_146",
+    "title": "核销批次核销总金额源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核销批次核销总金额",
+    "targets": [],
+    "terms": [
+      "核销批次核销总金额源字段治理",
+      "field_source_146",
+      "核销批次核销总金额",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第146列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      146
+    ]
+  },
+  {
+    "id": "field_source_147",
+    "title": "核销类型源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核销类型",
+    "targets": [],
+    "terms": [
+      "核销类型源字段治理",
+      "field_source_147",
+      "核销类型",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第147列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      147
+    ]
+  },
+  {
+    "id": "field_source_148",
+    "title": "核销类型细目源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核销类型细目",
+    "targets": [],
+    "terms": [
+      "核销类型细目源字段治理",
+      "field_source_148",
+      "核销类型细目",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第148列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      148
+    ]
+  },
+  {
+    "id": "field_source_149",
+    "title": "核后回收本金（当日）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核后回收本金（当日）",
+    "targets": [],
+    "terms": [
+      "核后回收本金（当日）源字段治理",
+      "field_source_149",
+      "核后回收本金（当日）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第149列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      149
+    ]
+  },
+  {
+    "id": "field_source_150",
+    "title": "核后回收本金（累计）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核后回收本金（累计）",
+    "targets": [],
+    "terms": [
+      "核后回收本金（累计）源字段治理",
+      "field_source_150",
+      "核后回收本金（累计）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第150列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      150
+    ]
+  },
+  {
+    "id": "field_source_152",
+    "title": "核后回收总额（当日）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "核后回收总额（当日）",
+    "targets": [],
+    "terms": [
+      "核后回收总额（当日）源字段治理",
+      "field_source_152",
+      "核后回收总额（当日）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第152列，类别为核销与核后回收；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      152
+    ]
+  },
+  {
+    "id": "field_source_153",
+    "title": "挂靠公司源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "挂靠公司",
+    "targets": [],
+    "terms": [
+      "挂靠公司源字段治理",
+      "field_source_153",
+      "挂靠公司",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第153列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      153
+    ]
+  },
+  {
+    "id": "field_source_154",
+    "title": "挂靠方式源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "挂靠方式",
+    "targets": [],
+    "terms": [
+      "挂靠方式源字段治理",
+      "field_source_154",
+      "挂靠方式",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第154列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      154
+    ]
+  },
+  {
+    "id": "field_source_155",
+    "title": "是否安装 GPS源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否安装 GPS",
+    "targets": [],
+    "terms": [
+      "是否安装 GPS源字段治理",
+      "field_source_155",
+      "是否安装 GPS",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第155列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      155
+    ]
+  },
+  {
+    "id": "field_source_156",
+    "title": "GPS 厂家源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "GPS 厂家",
+    "targets": [],
+    "terms": [
+      "GPS 厂家源字段治理",
+      "field_source_156",
+      "GPS 厂家",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第156列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      156
+    ]
+  },
+  {
+    "id": "field_source_157",
+    "title": "是否含履约源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否含履约",
+    "targets": [],
+    "terms": [
+      "是否含履约源字段治理",
+      "field_source_157",
+      "是否含履约",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第157列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      157
+    ]
+  },
+  {
+    "id": "field_source_158",
+    "title": "通过类型源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "通过类型",
+    "targets": [],
+    "terms": [
+      "通过类型源字段治理",
+      "field_source_158",
+      "通过类型",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第158列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      158
+    ]
+  },
+  {
+    "id": "field_source_159",
+    "title": "突破框架源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "突破框架",
+    "targets": [],
+    "terms": [
+      "突破框架源字段治理",
+      "field_source_159",
+      "突破框架",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第159列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      159
+    ]
+  },
+  {
+    "id": "field_source_160",
+    "title": "是否捞回源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "是否捞回",
+    "targets": [],
+    "terms": [
+      "是否捞回源字段治理",
+      "field_source_160",
+      "是否捞回",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第160列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      160
+    ]
+  },
+  {
+    "id": "field_source_161",
+    "title": "诉讼管辖地源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "诉讼管辖地",
+    "targets": [],
+    "terms": [
+      "诉讼管辖地源字段治理",
+      "field_source_161",
+      "诉讼管辖地",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第161列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      161
+    ]
+  },
+  {
+    "id": "field_source_162",
+    "title": "最后入账日期源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "最后入账日期",
+    "targets": [],
+    "terms": [
+      "最后入账日期源字段治理",
+      "field_source_162",
+      "最后入账日期",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第162列，类别为运营与法务；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      162
+    ]
+  },
+  {
+    "id": "field_source_164",
+    "title": "案件分配状态源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "案件分配状态",
+    "targets": [],
+    "terms": [
+      "案件分配状态源字段治理",
+      "field_source_164",
+      "案件分配状态",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第164列，类别为催收案件；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      164
+    ]
+  },
+  {
+    "id": "field_source_166",
+    "title": "分配催收员源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "分配催收员",
+    "targets": [],
+    "terms": [
+      "分配催收员源字段治理",
+      "field_source_166",
+      "分配催收员",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第166列，类别为催收案件；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      166
+    ]
+  },
+  {
+    "id": "field_source_168",
+    "title": "最新催记内容源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "最新催记内容",
+    "targets": [],
+    "terms": [
+      "最新催记内容源字段治理",
+      "field_source_168",
+      "最新催记内容",
+      "字段排除",
+      "字段治理",
+      "催记内容",
+      "催收记录"
+    ],
+    "content": "原186列业务宽表第168列，类别为催收案件；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      168
+    ]
+  },
+  {
+    "id": "field_source_169",
+    "title": "最新催记时间源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "最新催记时间",
+    "targets": [],
+    "terms": [
+      "最新催记时间源字段治理",
+      "field_source_169",
+      "最新催记时间",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第169列，类别为催收案件；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      169
+    ]
+  },
+  {
+    "id": "field_source_170",
+    "title": "订单关闭时间结清源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "订单关闭时间结清",
+    "targets": [],
+    "terms": [
+      "订单关闭时间结清源字段治理",
+      "field_source_170",
+      "订单关闭时间结清",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第170列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      170
+    ]
+  },
+  {
+    "id": "field_source_171",
+    "title": "当前是否阶段性担保源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "当前是否阶段性担保",
+    "targets": [],
+    "terms": [
+      "当前是否阶段性担保源字段治理",
+      "field_source_171",
+      "当前是否阶段性担保",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第171列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      171
+    ]
+  },
+  {
+    "id": "field_source_172",
+    "title": "距离到期期数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "距离到期期数",
+    "targets": [],
+    "terms": [
+      "距离到期期数源字段治理",
+      "field_source_172",
+      "距离到期期数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第172列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      172
+    ]
+  },
+  {
+    "id": "field_source_173",
+    "title": "月初合同状态源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "月初合同状态",
+    "targets": [],
+    "terms": [
+      "月初合同状态源字段治理",
+      "field_source_173",
+      "月初合同状态",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第173列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      173
+    ]
+  },
+  {
+    "id": "field_source_174",
+    "title": "月初未收本金（智慧）源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "月初未收本金（智慧）",
+    "targets": [],
+    "terms": [
+      "月初未收本金（智慧）源字段治理",
+      "field_source_174",
+      "月初未收本金（智慧）",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第174列，类别为期初状态与运营；导入时按原字段名称排除。本版采用已确认的普通口径；智慧列需额外核实合同份额和金额范围。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      174
+    ]
+  },
+  {
+    "id": "field_source_176",
+    "title": "月初逾期阶段源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "月初逾期阶段",
+    "targets": [],
+    "terms": [
+      "月初逾期阶段源字段治理",
+      "field_source_176",
+      "月初逾期阶段",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第176列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      176
+    ]
+  },
+  {
+    "id": "field_source_177",
+    "title": "月初已还期数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "月初已还期数",
+    "targets": [],
+    "terms": [
+      "月初已还期数源字段治理",
+      "field_source_177",
+      "月初已还期数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第177列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      177
+    ]
+  },
+  {
+    "id": "field_source_178",
+    "title": "月初是否阶段性担保源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "月初是否阶段性担保",
+    "targets": [],
+    "terms": [
+      "月初是否阶段性担保源字段治理",
+      "field_source_178",
+      "月初是否阶段性担保",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第178列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      178
+    ]
+  },
+  {
+    "id": "field_source_179",
+    "title": "月初距离到期期数源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "月初距离到期期数",
+    "targets": [],
+    "terms": [
+      "月初距离到期期数源字段治理",
+      "field_source_179",
+      "月初距离到期期数",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第179列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      179
+    ]
+  },
+  {
+    "id": "field_source_180",
+    "title": "备注源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "备注",
+    "targets": [],
+    "terms": [
+      "备注源字段治理",
+      "field_source_180",
+      "备注",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第180列，类别为期初状态与运营；导入时按原字段名称排除。本版不选取该列，减少非必要客户属性、直接标识或自由文本进入分析工作区。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      180
+    ]
+  },
+  {
+    "id": "field_source_181",
+    "title": "经销商运营源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "经销商运营",
+    "targets": [],
+    "terms": [
+      "经销商运营源字段治理",
+      "field_source_181",
+      "经销商运营",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第181列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      181
+    ]
+  },
+  {
+    "id": "field_source_182",
+    "title": "收车最新委托日期源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "收车最新委托日期",
+    "targets": [],
+    "terms": [
+      "收车最新委托日期源字段治理",
+      "field_source_182",
+      "收车最新委托日期",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第182列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      182
+    ]
+  },
+  {
+    "id": "field_source_183",
+    "title": "收车最晚截止日期源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "收车最晚截止日期",
+    "targets": [],
+    "terms": [
+      "收车最晚截止日期源字段治理",
+      "field_source_183",
+      "收车最晚截止日期",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第183列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      183
+    ]
+  },
+  {
+    "id": "field_source_184",
+    "title": "坏账核销标志源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "坏账核销标志",
+    "targets": [],
+    "terms": [
+      "坏账核销标志源字段治理",
+      "field_source_184",
+      "坏账核销标志",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第184列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      184
+    ]
+  },
+  {
+    "id": "field_source_185",
+    "title": "坏账核销类型源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "坏账核销类型",
+    "targets": [],
+    "terms": [
+      "坏账核销类型源字段治理",
+      "field_source_185",
+      "坏账核销类型",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第185列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      185
+    ]
+  },
+  {
+    "id": "field_source_186",
+    "title": "坏账核销类型细目源字段治理",
+    "category": "field",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/governance.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [],
+    "fields": "坏账核销类型细目",
+    "targets": [],
+    "terms": [
+      "坏账核销类型细目源字段治理",
+      "field_source_186",
+      "坏账核销类型细目",
+      "字段排除",
+      "字段治理"
+    ],
+    "content": "原186列业务宽表第186列，类别为期初状态与运营；导入时按原字段名称排除。该字段未列入本版五页业务组件选定的18个源字段，不能直接替代已定义字段或推导缺失事件。",
+    "handling": "此决定针对原宽表字段名称；未知自定义字段可保留用于通用分析，不代表自动获得业务指标含义。",
+    "source_positions": [
+      186
+    ]
+  }
+]

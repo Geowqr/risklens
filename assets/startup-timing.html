@@ -1,0 +1,33 @@
+<script>
+(() => {
+  // Opt-in, in-memory only. Measure from the outer navigation where same-origin.
+  if (window.rlStartupTimer) return;
+  window.rlStartupTimer = true;
+  let origin = performance.timeOrigin;
+  let scope = "应用内页";
+  try {
+    origin = window.top.performance.timeOrigin;
+    scope = "页面导航";
+  } catch {}
+  const offset = performance.timeOrigin - origin;
+  const nav = performance.getEntriesByType("navigation")[0];
+  const badge = document.createElement("output");
+  badge.style.cssText = "position:fixed;right:24px;top:76px;z-index:10000;padding:8px 14px;border-radius:10px;background:#172136;color:#f6fafb;font:13px system-ui;pointer-events:none";
+  document.body.append(badge);
+  const ms = () => Math.round(offset + performance.now());
+  const marks = [scope, "内页开始 " + Math.round(offset), "内页首字节 " + Math.round(offset + (nav?.responseStart || 0)), "应用脚本 " + ms()];
+  let input = false;
+  function check() {
+    const field = document.querySelector(".st-key-prompt_draft textarea");
+    if (!input && field && !field.disabled && field.getBoundingClientRect().height) {
+      input = true;
+      marks.push("输入框 " + ms());
+    }
+    const ready = input && document.querySelector(".rl-quota meter") && document.querySelector(".st-key-send_prompt button:enabled");
+    if (ready) marks.push("就绪 " + ms());
+    badge.textContent = marks.join(" · ") + " ms";
+    if (!ready && performance.now() < 45000) requestAnimationFrame(check);
+  }
+  requestAnimationFrame(check);
+})();
+</script>

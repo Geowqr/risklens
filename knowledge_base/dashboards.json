@@ -1,0 +1,311 @@
+[
+  {
+    "id": "dashboard_overview",
+    "title": "资产质量总览页面设计",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "资产质量总览"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "资产质量总览页面设计",
+      "dashboard_overview",
+      "资产质量总览",
+      "总览",
+      "月度资产质量汇总",
+      "逾期账户占比趋势",
+      "合同数",
+      "未偿本金",
+      "分层"
+    ],
+    "content": "先回答资产规模和风险水平如何变化。最新所选月展示合同数、未偿本金及DPD30+账户/本金占比；再看逾期账户占比趋势、互斥逾期分层、月度资产质量汇总。卡片取最新月，环比只比较相邻自然月。",
+    "handling": "",
+    "source_positions": []
+  },
+  {
+    "id": "dashboard_segments",
+    "title": "客群与渠道页面设计",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "客群与渠道"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "客群与渠道页面设计",
+      "dashboard_segments",
+      "客群与渠道",
+      "客群",
+      "渠道对比",
+      "大区对比",
+      "产品对比",
+      "车辆类型",
+      "年龄段",
+      "渠道逾期率排名",
+      "排名"
+    ],
+    "content": "回答风险集中在哪些客群。按实际存在的渠道、大区、产品、车辆类型、年龄段比较最新月合同数、风险率和本金；渠道和大区提供逾期率排名。比较时同时看组内分母、业务规模及逾期本金贡献，不能只按风险率排名下结论。",
+    "handling": "",
+    "source_positions": []
+  },
+  {
+    "id": "dashboard_migration",
+    "title": "逾期迁移页面设计",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "逾期迁移"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "逾期迁移页面设计",
+      "dashboard_migration",
+      "逾期迁移",
+      "期初 → 期末迁移矩阵",
+      "迁移合同数",
+      "迁移表现趋势",
+      "热力图",
+      "恶化",
+      "恢复"
+    ],
+    "content": "回答存量客群正在恶化还是恢复。热力图展示期初到期末转移比例，数量矩阵核对各格合同数，每行以相同期初客群为分母并含未知状态；结合M1恶化率和恢复正常率趋势阅读。",
+    "handling": "",
+    "source_positions": []
+  },
+  {
+    "id": "dashboard_collections",
+    "title": "催收与回收页面设计",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "催收与回收"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "催收与回收页面设计",
+      "dashboard_collections",
+      "催收与回收",
+      "已分案合同分布",
+      "委外",
+      "承诺率",
+      "核后累计回收总额",
+      "M2回收率",
+      "催收"
+    ],
+    "content": "回答截至观察期的分案、承诺及回收表现。按可用字段展示已分案合同、承诺率、委外分布、各月末核后累计回收。额外提供月初欠款及对应回收时才启用M2回收率。无触达和履约事件时不绘制事件漏斗或日级回收曲线。",
+    "handling": "",
+    "source_positions": []
+  },
+  {
+    "id": "dashboard_vintage",
+    "title": "放款批次Vintage页面设计",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "放款批次 Vintage"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "放款批次Vintage页面设计",
+      "dashboard_vintage",
+      "放款批次 Vintage",
+      "Vintage",
+      "放款批次",
+      "Vintage 三角表",
+      "批次覆盖明细",
+      "MOB",
+      "月龄",
+      "曲线"
+    ],
+    "content": "回答不同放款批次在同一MOB下风险表现有何差异。累计DPD30+曲线与Vintage三角表配合批次覆盖明细阅读；按同月龄比较，未成熟或覆盖不足的单元格留空，缺口不连接为连续曲线。",
+    "handling": "",
+    "source_positions": []
+  },
+  {
+    "id": "dashboard_layout",
+    "title": "五页看板的信息顺序与固定组件",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道",
+      "逾期迁移",
+      "催收与回收",
+      "放款批次 Vintage"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "五页看板的信息顺序与固定组件",
+      "dashboard_layout",
+      "五页",
+      "看板设计",
+      "页面顺序",
+      "设计思路",
+      "布局",
+      "换图",
+      "组件"
+    ],
+    "content": "固定顺序为资产质量总览、客群与渠道、逾期迁移、催收与回收、放款批次Vintage。阅读路径从总体规模与风险到风险分布、状态变化、回收表现和批次质量。五页组件类型固定；通用原字段分析和历史可编辑图卡不等于五页自由改图。",
+    "handling": "",
+    "source_positions": []
+  },
+  {
+    "id": "dashboard_filters",
+    "title": "五页全局筛选与客群范围",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道",
+      "逾期迁移",
+      "催收与回收",
+      "放款批次 Vintage"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "五页全局筛选与客群范围",
+      "dashboard_filters",
+      "筛选",
+      "全局",
+      "阶段",
+      "最新月",
+      "分析范围",
+      "渠道",
+      "归属",
+      "历史曲线"
+    ],
+    "content": "应用筛选后五页同步更新，未选择表示全部；可按月份、逾期阶段及存在的渠道/大区/产品/车辆类型/年龄段筛选。阶段按最新所选月的期末DPD选合同，再保留这些合同历史用于趋势、迁移和Vintage，不代表全量资产。Vintage其他属性按放款月归属，迁移固定起始客群。",
+    "handling": "",
+    "source_positions": []
+  },
+  {
+    "id": "dashboard_empty",
+    "title": "缺字段或无有效观测时的展示",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道",
+      "逾期迁移",
+      "催收与回收",
+      "放款批次 Vintage"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "缺字段或无有效观测时的展示",
+      "dashboard_empty",
+      "不显示",
+      "隐藏",
+      "空白",
+      "空页面",
+      "缺字段",
+      "零分母",
+      "没有图",
+      "无结果"
+    ],
+    "content": "组件仅在所需字段和有效观测齐备时显示；整页不可计算时提示所需字段。筛选无记录时提示放宽条件。零分母、未成熟、历史不完整显示空白或横杠，不能伪造为零。",
+    "handling": "",
+    "source_positions": []
+  },
+  {
+    "id": "dashboard_format",
+    "title": "图形选择与数字表达",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道",
+      "逾期迁移",
+      "催收与回收",
+      "放款批次 Vintage"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "图形选择与数字表达",
+      "dashboard_format",
+      "图表",
+      "折线",
+      "条形",
+      "堆积图",
+      "热力图",
+      "百分比",
+      "百分点",
+      "单位",
+      "横杠"
+    ],
+    "content": "时间变化用折线，渠道排名用横向条形，互斥分层用堆积图，迁移用热力图并附数量，Vintage用同MOB曲线和三角表。比例按百分比展示，比例差按百分点；金额写币种和单位，缺失用横杠并解释。不能仅靠颜色表达风险含义。",
+    "handling": "",
+    "source_positions": []
+  },
+  {
+    "id": "dashboard_interpretation",
+    "title": "看板解读的证据与输出规范",
+    "category": "dashboard",
+    "version": "RiskLens知识库 v1",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "risklens/portfolio.py; risklens/portfolio_view.py; docs/贷后风控五页看板与宽表字段字典.md",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道",
+      "逾期迁移",
+      "催收与回收",
+      "放款批次 Vintage"
+    ],
+    "fields": "",
+    "targets": [],
+    "terms": [
+      "看板解读的证据与输出规范",
+      "dashboard_interpretation",
+      "解读",
+      "分析",
+      "结论",
+      "证据",
+      "原因",
+      "同比",
+      "环比",
+      "导出",
+      "HTML"
+    ],
+    "content": "解读顺序为主要发现、汇总数据证据、比较范围、数据限制和建议核查事项。只依据当前展示组件的汇总值、筛选条件、观察月及已批准数据版本；检索规则提供定义与阅读方法，不提供客户数值。不虚构原因或未提供的同比环比。在线和离线HTML采用相同聚合结果。",
+    "handling": "",
+    "source_positions": []
+  }
+]

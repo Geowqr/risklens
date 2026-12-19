@@ -1,0 +1,556 @@
+[
+  {
+    "id": "dpd1",
+    "title": "逾期账户率",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道"
+    ],
+    "fields": "合同号、观察月、当前逾期天数",
+    "formula": "先对合同月快照生成 DPD≥1 的标记。分子为标记为真的合同数，分母为同范围内 DPD 有效的合同数",
+    "handling": "等号计入，DPD 缺失从分子分母同时剔除，分母为零时没有结果",
+    "terms": [
+      "逾期账户率",
+      "dpd1",
+      "dpd1",
+      "1天",
+      "1+",
+      "普通逾期率",
+      "逾期率",
+      "账户逾期率"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "dpd1_balance",
+    "title": "逾期本金占比",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道"
+    ],
+    "fields": "合同号、观察月、当前逾期天数、本金未收、币种",
+    "formula": "分子为 DPD≥1 的合同期末未偿本金之和，分母为同期 DPD 与本金均有效的合同未偿本金之和",
+    "handling": "金额按同一币种和单位计算，分母为零时留空。分子的金额是这些合同的全部未偿本金",
+    "terms": [
+      "逾期本金占比",
+      "dpd1_balance",
+      "dpd1",
+      "1天",
+      "1+",
+      "普通逾期率",
+      "逾期率",
+      "账户逾期率",
+      "本金口径",
+      "本金占比",
+      "余额口径"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "dpd30",
+    "title": "DPD30+账户占比",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道"
+    ],
+    "fields": "合同号、观察月、当前逾期天数",
+    "formula": "先对合同月快照生成 DPD≥30 的标记。分子为标记为真的合同数，分母为同范围内 DPD 有效的合同数",
+    "handling": "等号计入，DPD 缺失从分子分母同时剔除，分母为零时没有结果",
+    "terms": [
+      "DPD30+账户占比",
+      "dpd30",
+      "dpd30",
+      "30天",
+      "30+"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "dpd30_balance",
+    "title": "DPD30+本金占比",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道"
+    ],
+    "fields": "合同号、观察月、当前逾期天数、本金未收、币种",
+    "formula": "分子为 DPD≥30 的合同期末未偿本金之和，分母为同期 DPD 与本金均有效的合同未偿本金之和",
+    "handling": "金额按同一币种和单位计算，分母为零时留空。分子的金额是这些合同的全部未偿本金",
+    "terms": [
+      "DPD30+本金占比",
+      "dpd30_balance",
+      "dpd30",
+      "30天",
+      "30+",
+      "本金口径",
+      "本金占比",
+      "余额口径"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "dpd60",
+    "title": "DPD60+账户占比",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道"
+    ],
+    "fields": "合同号、观察月、当前逾期天数",
+    "formula": "先对合同月快照生成 DPD≥60 的标记。分子为标记为真的合同数，分母为同范围内 DPD 有效的合同数",
+    "handling": "等号计入，DPD 缺失从分子分母同时剔除，分母为零时没有结果",
+    "terms": [
+      "DPD60+账户占比",
+      "dpd60",
+      "dpd60",
+      "60天",
+      "60+"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "dpd60_balance",
+    "title": "DPD60+本金占比",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道"
+    ],
+    "fields": "合同号、观察月、当前逾期天数、本金未收、币种",
+    "formula": "分子为 DPD≥60 的合同期末未偿本金之和，分母为同期 DPD 与本金均有效的合同未偿本金之和",
+    "handling": "金额按同一币种和单位计算，分母为零时留空。分子的金额是这些合同的全部未偿本金",
+    "terms": [
+      "DPD60+本金占比",
+      "dpd60_balance",
+      "dpd60",
+      "60天",
+      "60+",
+      "本金口径",
+      "本金占比",
+      "余额口径"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "profile",
+    "title": "合同数与客户数",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道"
+    ],
+    "fields": "合同号、观察月、客户往来编码（客户数）",
+    "formula": "在观察月和分组内分别去重合同号或客户编码",
+    "handling": "同一客户可持有多份合同，跨组客户数不能直接相加",
+    "terms": [
+      "合同数与客户数",
+      "profile",
+      "客户数",
+      "合同数",
+      "账户数",
+      "去重",
+      "画像",
+      "客户号"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "balance",
+    "title": "未偿本金与期末逾期欠款",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道"
+    ],
+    "fields": "本金未收、逾期合计、币种",
+    "formula": "分别对同币种快照中的本金未收、逾期合计求和",
+    "handling": "累计或存量金额逐月观察，缺失金额不填零",
+    "terms": [
+      "未偿本金与期末逾期欠款",
+      "balance",
+      "未偿本金",
+      "逾期欠款",
+      "本金未收",
+      "逾期合计"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "bucket",
+    "title": "月末逾期分层",
+    "pages": [
+      "资产质量总览",
+      "逾期迁移"
+    ],
+    "fields": "当前逾期天数",
+    "formula": "正常为 0 天，M1 为 1–30 天，M2 为 31–60 天，M3 为 61–90 天，M4+ 为 91 天及以上；各层合同数除以当月有效 DPD 合同数",
+    "handling": "缺失 DPD 不进入资产分层比例。第 30 天属于 M1，同时命中 DPD30+",
+    "terms": [
+      "月末逾期分层",
+      "bucket",
+      "账龄",
+      "逾期分层",
+      "逾期阶段",
+      "m1",
+      "m2",
+      "m3",
+      "m4"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "change",
+    "title": "逾期率环比变化",
+    "pages": [
+      "资产质量总览"
+    ],
+    "fields": "相邻观察月的同一比率",
+    "formula": "本月比例减上月比例，再乘 100，单位为百分点",
+    "handling": "仅在两个自然相邻月份的比率均有效时比较",
+    "terms": [
+      "逾期率环比变化",
+      "change",
+      "环比",
+      "百分点",
+      "较上月"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "contribution",
+    "title": "逾期本金贡献率",
+    "pages": [
+      "客群与渠道"
+    ],
+    "fields": "渠道或分群字段、合同号、观察月、当前逾期天数、本金未收",
+    "formula": "某组 DPD30+ 合同未偿本金 ÷ 当前筛选组合全部可计算的 DPD30+ 合同未偿本金",
+    "handling": "分母为零时隐藏贡献率；渠道逾期率另以本渠道有效合同数为分母",
+    "terms": [
+      "逾期本金贡献率",
+      "contribution",
+      "贡献",
+      "集中度",
+      "渠道排名",
+      "风险集中"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "age_band",
+    "title": "年龄段与客群分组",
+    "pages": [
+      "客群与渠道"
+    ],
+    "fields": "当前年龄、渠道归属、划分大区、车辆类型、产品名称，按所选维度取用",
+    "formula": "年龄分为 ≤24、25–34、35–44、45–54、55+ 岁。按最新月各维度分别汇总合同数、风险率与金额",
+    "handling": "缺失属性列为未知，组内客户数按客户编码去重",
+    "terms": [
+      "年龄段与客群分组",
+      "age_band",
+      "年龄",
+      "客群",
+      "产品对比",
+      "车辆类型",
+      "年龄分箱"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "migration",
+    "title": "合同状态迁移矩阵",
+    "pages": [
+      "逾期迁移"
+    ],
+    "fields": "合同号、观察月、月初及月末逾期天数",
+    "formula": "固定期初层级，分子是从该层级迁往目标层级的合同数，分母为该期初层级全部合同数",
+    "handling": "无可用期初字段时按自然相邻月和合同号配对；起始 DPD 缺失不进入分母，期末失联列为未知",
+    "terms": [
+      "合同状态迁移矩阵",
+      "migration",
+      "迁移",
+      "滚动",
+      "矩阵",
+      "unknown"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "roll",
+    "title": "M1→M2+恶化率",
+    "pages": [
+      "逾期迁移"
+    ],
+    "fields": "合同号、观察月、月初及月末逾期天数",
+    "formula": "月初 DPD 为 1–30 且月末 DPD≥31 的合同数 ÷ 月初 DPD 为 1–30 的合同数",
+    "handling": "期末未知仍留在起始分母；新放款只有真实期初状态才进入迁移",
+    "terms": [
+      "M1→M2+恶化率",
+      "roll",
+      "恶化",
+      "roll rate",
+      "m1转m2",
+      "m1→m2"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "cure",
+    "title": "逾期恢复正常率",
+    "pages": [
+      "逾期迁移"
+    ],
+    "fields": "合同号、观察月、月初及月末逾期天数",
+    "formula": "月初 DPD>0 且月末 DPD=0 的合同数 ÷ 全部月初逾期合同数",
+    "handling": "期末未知不能计为恢复正常，零分母留空",
+    "terms": [
+      "逾期恢复正常率",
+      "cure",
+      "恢复",
+      "治愈",
+      "回正",
+      "cure"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "assigned",
+    "title": "已分案合同数及委外分布",
+    "pages": [
+      "催收与回收"
+    ],
+    "fields": "案件分配日期、合同号、观察月，可选委外机构与逾期合计",
+    "formula": "在当月合同快照中，计数分配日期有效且不晚于观察月的合同，可按当前委外机构汇总",
+    "handling": "属于截至当期的已分案存量，机构变更以观察月记录为准",
+    "terms": [
+      "已分案合同数及委外分布",
+      "assigned",
+      "分案",
+      "委外",
+      "分配"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "promise",
+    "title": "已分案合同承诺率",
+    "pages": [
+      "催收与回收"
+    ],
+    "fields": "案件分配日期、是否承诺还款、合同号、观察月",
+    "formula": "已分案且承诺还款的合同数 ÷ 已分案且承诺标记明确的合同数",
+    "handling": "承诺标记接受是／否、1／0、Y／N，未知标记不入分母；履约兑现需要另有还款事件",
+    "terms": [
+      "已分案合同承诺率",
+      "promise",
+      "承诺",
+      "承诺率",
+      "承诺还款"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "post_writeoff",
+    "title": "核后累计回收总额",
+    "pages": [
+      "催收与回收"
+    ],
+    "fields": "核销日期、核后回收总额（累计）、币种、合同号、观察月",
+    "formula": "在各月末汇总核销日期有效且不晚于该月的合同累计回收总额",
+    "handling": "跨月累计快照分别展示，不将多月余额相加",
+    "terms": [
+      "核后累计回收总额",
+      "post_writeoff",
+      "核后",
+      "核销",
+      "累计回收"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "recovery",
+    "title": "固定月初 M2 欠款回收率",
+    "pages": [
+      "催收与回收"
+    ],
+    "fields": "月初逾期天数、月初逾期欠款、对应月初欠款回收、币种、合同号、观察月",
+    "formula": "取月初 DPD 为 31–60 的合同。分子为该批合同本期已收的对应月初欠款，分母为其月初欠款",
+    "handling": "仅用两金额都有效的同一批记录，分母为零留空。累计实收和当期总回款不能替代对应回收",
+    "terms": [
+      "固定月初 M2 欠款回收率",
+      "recovery",
+      "m2回收",
+      "欠款回收率",
+      "月初欠款",
+      "回收率",
+      "回款"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "vintage",
+    "title": "放款批次累计 DPD30+",
+    "pages": [
+      "放款批次 Vintage"
+    ],
+    "fields": "合同号、放款年月、观察月、当前逾期天数",
+    "formula": "MOB 等于观察月减放款月，放款月为 MOB0。分母为放款月已观察到的合同总数，分子为截至该月龄任一月末曾达到 DPD30+ 的不同合同数",
+    "handling": "按放款月属性筛选；未成熟留空。仅能识别月末曾逾期，如需覆盖全部发放合同需完整放款底册",
+    "terms": [
+      "放款批次累计 DPD30+",
+      "vintage",
+      "vintage",
+      "mob",
+      "放款批次",
+      "三角表",
+      "月龄"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "coverage",
+    "title": "Vintage 批次覆盖率",
+    "pages": [
+      "放款批次 Vintage"
+    ],
+    "fields": "放款年月、合同号、各月月末 DPD",
+    "formula": "截至该 MOB 已知曾达 DPD30+ 的合同数，加上从 MOB0 连续有有效观测且尚未命中的合同数，再除以该批起始合同数",
+    "handling": "覆盖不足 100% 时隐藏该单元格风险率，覆盖率仍可核对。已命中合同以后继续计入累计",
+    "terms": [
+      "Vintage 批次覆盖率",
+      "coverage",
+      "覆盖率",
+      "缺月",
+      "未成熟",
+      "三角表留空"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  },
+  {
+    "id": "review",
+    "title": "数据版本与复核",
+    "pages": [
+      "资产质量总览",
+      "客群与渠道",
+      "逾期迁移",
+      "催收与回收",
+      "放款批次 Vintage"
+    ],
+    "fields": "上传表格、字段映射、修正版",
+    "formula": "字段确认后产生候选版本，用户复核通过后才计算看板",
+    "handling": "修正后的版本需要重新批准",
+    "terms": [
+      "数据版本与复核",
+      "review",
+      "复核",
+      "确认",
+      "修正",
+      "文件"
+    ],
+    "version": "贷后五页口径 v1",
+    "category": "metric",
+    "status": "active",
+    "effective_date": "2026-12-11",
+    "source": "docs/五页指标计算字典.md",
+    "content": ""
+  }
+]

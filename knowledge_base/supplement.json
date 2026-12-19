@@ -1,0 +1,47 @@
+[
+  {
+    "id": "metric_psi",
+    "title": "PSI 群体稳定性指标",
+    "category": "metric",
+    "version": "4.0.0",
+    "status": "active",
+    "effective_date": "2026-12-17",
+    "source": "docs/知识补充_v4.0.0.md",
+    "terms": [
+      "PSI 群体稳定性指标",
+      "PSI",
+      "群体稳定性"
+    ],
+    "content": "参考口径：使用相同分箱，令 p 为基准分布占比、q 为当前占比，计算各箱 (q−p) × ln(q/p) 之和。零频箱需统一平滑后归一化。衡量分布偏移，不代表违约率。"
+  },
+  {
+    "id": "metric_ks",
+    "title": "KS 模型区分度",
+    "category": "metric",
+    "version": "4.0.0",
+    "status": "active",
+    "effective_date": "2026-12-17",
+    "source": "docs/知识补充_v4.0.0.md",
+    "terms": [
+      "KS 模型区分度",
+      "KS",
+      "区分度"
+    ],
+    "content": "参考口径：在相同样本与表现窗上，取好坏样本评分累计分布差的最大绝对值。缺少任一类别时无定义。"
+  },
+  {
+    "id": "metric_auc",
+    "title": "AUC 排序能力",
+    "category": "metric",
+    "version": "4.0.0",
+    "status": "active",
+    "effective_date": "2026-12-17",
+    "source": "docs/知识补充_v4.0.0.md",
+    "terms": [
+      "AUC 排序能力",
+      "AUC",
+      "ROC面积"
+    ],
+    "content": "参考口径：ROC 曲线下面积。风险分越高越危险时，对随机正负样本对，正样本得分更高计 1，同分计 0.5。需要两类样本。"
+  }
+]

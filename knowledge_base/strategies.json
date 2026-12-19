@@ -1,0 +1,47 @@
+[
+  {
+    "id": "strategy_alert",
+    "title": "风险预警复核",
+    "category": "strategy",
+    "version": "4.0.0",
+    "status": "active",
+    "effective_date": "2026-12-17",
+    "source": "docs/知识补充_v4.0.0.md",
+    "terms": [
+      "风险预警复核",
+      "风险预警",
+      "异常预警"
+    ],
+    "content": "先核查数据覆盖、延迟入账和分母，按同口径历史样本检查异常，再定位主要渠道并由业务人员复核。单次波动不能自动触发授信处置。"
+  },
+  {
+    "id": "strategy_collections",
+    "title": "催收策略复盘",
+    "category": "strategy",
+    "version": "4.0.0",
+    "status": "active",
+    "effective_date": "2026-12-17",
+    "source": "docs/知识补充_v4.0.0.md",
+    "terms": [
+      "催收策略复盘",
+      "催收策略",
+      "催收效果"
+    ],
+    "content": "按逾期阶段与分案月份对齐入组口径，对照回款率、恢复率及分案覆盖率，同时检查样本规模与观察窗。分案前后的差异不能直接归因于策略。"
+  },
+  {
+    "id": "strategy_segments",
+    "title": "客群管理与风险分层",
+    "category": "strategy",
+    "version": "4.0.0",
+    "status": "active",
+    "effective_date": "2026-12-17",
+    "source": "docs/知识补充_v4.0.0.md",
+    "terms": [
+      "客群管理与风险分层",
+      "客群管理",
+      "客群分层"
+    ],
+    "content": "对比渠道、产品及账龄的风险水平与资产结构。小样本组仅做提示，核查观察期和样本构成后再提出分层监测建议。"
+  }
+]
