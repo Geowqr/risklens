@@ -49,7 +49,7 @@ def check(df, opts):
         raise ValueError("请至少选择一个报告章节。")
     dims = "、".join(DIMENSIONS[k] for k in opts["dimensions"]) or "未选择"
     group = "、".join(opts["stages"]) or "全部资产"
-    return (f"{opts['kind']} · {opts['use']} · {opts['fmt']}\n"
+    return (f"{opts['kind']} · {opts['fmt']}\n"
             f"实际覆盖 {sample.month.min()} 至 {sample.month.max()}，共 {sample.month.nunique()} 个月、{len(sample):,} 条快照"
             f" · 截至月客群 {group}\n维度 {dims}\n" + "、".join(sorted(opts["chapters"])))
 
@@ -117,9 +117,7 @@ def generate(df, opts, scope):
         current += "缺少有效期末 DPD，无法判断当月逾期表现。"
     if opts["stages"]:
         current += " 历史表现仅代表截至月入选合同，不能外推至全部资产。"
-    focus = {"管理层汇报": "重点关注资产规模与风险集中度。", "业务复盘": "复盘时对照迁移与回收表现。",
-             "风险监测": "对比相邻观察月的风险变化。"}[opts["use"]]
-    add(1, current + focus)
+    add(1, current)
     scale = ["观察月", "合同数", "客户数", "未偿本金", "期末逾期欠款"]
     add(2, "按月末快照统计，跨月不累加余额。" + (f" 金额单位 {sample.currency.iloc[0]}。" if money else "币种不完整或不唯一，已省略金额。"),
         totals[[c for c in scale if c in totals]])
@@ -177,8 +175,8 @@ def generate(df, opts, scope):
         add(8, lead + " 各维度存在交叉，贡献不能直接相加。以下展示逾期合同数前十的分组。", ranked.head(10))
     else:
         add(8, "没有可分组的 DPD30+ 合同，无法计算贡献。")
-    add(9, focus + (lead + " 建议核对该组合同规模与逾期率，区分规模效应和组内表现变化。"
-                    if lead else " 优先核对观察月份完整性、逾期口径和客群覆盖。") + " 分组差异不能单独证明因果。")
+    add(9, (lead + " 建议核对该组合同规模与逾期率，区分规模效应和组内表现变化。"
+                    if lead else "优先核对观察月份完整性、逾期口径和客群覆盖。") + " 分组差异不能单独证明因果。")
     add(10, "统计单位为合同月快照。缺失 DPD 不按正常处理，空分母以 — 表示。未观察到的月份不插值。",
         pd.DataFrame({"字段": list(sample), "缺失条数": sample.isna().sum().to_numpy()}))
     return {"files": report_files(scope, sections, opts["fmt"].startswith("Word")),

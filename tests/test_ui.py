@@ -34,10 +34,10 @@ class UITests(unittest.TestCase):
         with patch("risklens.ui.configured", return_value=True), patch("provider.request_json") as router, \
                 patch("provider.request") as model:
             model.side_effect = [response(calls=[("inspect_fields", {"operation":"shape"})]),
-                                 response("原表共四行。"), response("你想查看哪个字段？"),
-                                 response("可以解释第一列的用途。"),
+                                 response("RL_REVIEW: DIRECT\n原表共四行。"), response("RL_REVIEW: DIRECT\n你想查看哪个字段？"),
+                                 response("RL_REVIEW: DIRECT\n可以解释第一列的用途。"),
                                  response(calls=[("query_metrics", {"metric":"dpd30plus_count_rate"})]),
-                                 response("请先复核。")]
+                                 response("RL_REVIEW: DIRECT\n请先复核。")]
             self.assertIn("原表共", ask("这张宽表规模多大")["text"])
             self.assertIn("原表共", str(model.call_args))
             self.assertEqual(ask("刚才那个呢")["text"], "你想查看哪个字段？")
@@ -57,7 +57,7 @@ class UITests(unittest.TestCase):
                 patch("provider.request") as model:
             router.return_value = {"intent":"DATA_ANALYSIS","need_rag":False}
             model.side_effect = [response(calls=[("query_metrics", {"metric":"dpd30plus_count_rate"})]),
-                                 response("本期为50%。")]
+                                 response("RL_REVIEW: DIRECT\n本期为50%。")]
             reply = ask("按月份看看风险水平")
             self.assertIn("50%", reply["text"])
             self.assertFalse(reply.get("knowledge_context"))
@@ -184,7 +184,7 @@ class UITests(unittest.TestCase):
         with patch("risklens.ui.configured", return_value=True), patch("provider.request_json") as classifier, \
                 patch("provider.request") as model:
             model.side_effect = [response(calls=[("read_result", {"id":"R04"}), ("read_result", {"id":"D1.1"})]),
-                                 response("先复核迁移分母，再看规模。"), response("复核分母。")]
+                                 response("RL_REVIEW: DIRECT\n先复核迁移分母，再看规模。"), response("RL_REVIEW: DIRECT\n复核分母。")]
             self.assertIn("迁移分母", self.ask_result(app, "给业务同事挑一个最值得质疑的假设"))
             self.assertIn("期初可配对", str(model.call_args))
             self.assertIn("合同数", str(model.call_args))
@@ -214,7 +214,7 @@ class UITests(unittest.TestCase):
         self.assertIn("贷后报告解读", self.ask_result(app, "帮我总结一下看板内容"))
         self.assertIn("M6+", result["files"]["贷后风控分析报告.html"].decode())
         with patch("risklens.ui.configured", return_value=True), patch("provider.request_json") as router, \
-                patch("provider.request", side_effect=[response(calls=[("list_results",{})]), response("建议对照迁移和恢复表现。")]) as model:
+                patch("provider.request", side_effect=[response(calls=[("list_results",{})]), response("RL_REVIEW: DIRECT\n建议对照迁移和恢复表现。")]) as model:
             reply = self.ask_result(app, "这个报告内容可以更加丰富吗？")
             router.assert_not_called()
             self.assertIn("建议对照", reply)

@@ -47,6 +47,8 @@ EDIT_REPORT = spec("edit_report", "直接修改预览中的章节解读并同步
                         "required":["id","text"],"additionalProperties":False}}}, ["scope","edits"])
 PREVIEW_HINT = """
 当前主对话下方正在展示已生成的贷后分析报告。未点名对象的章节、部分、文字修改都优先指该报告，不能默认成看板。
+询问本报告的目录、正文展开思路、章节内容或具体发现时，必须先用 read_report 核对原文，不能根据通用模板或历史猜测。
+只问展开思路时，用一段简短文字串联实际章节名称与作用，不列编号、不复述数字、不补造指标或趋势。沿用原指标名，不把恢复正常率当回收率。没有对照时不判断高低或策略成效。
 用户要求增补、润色、改写、删减解读时，直接先 read_report，再单独调用一次 edit_report 写回对应章节。
 全篇指报告中实际存在的每一章。每章基于对应原文和表格写有针对性的业务解释，参考用户的语气和篇幅，默认简洁。
 系统会自动保留 body 和表格。text 仅写业务解读，不复制 body，不加标题。默认用一两句说明趋势、含义或复核建议，
@@ -135,7 +137,7 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
         if editing:
             tasks.remove("report")
             tools.extend([READ_REPORT, EDIT_REPORT])
-            info["report_preview"] = [title for title, _, _ in report["sections"]]
+            info["report_preview"] = {"chapter_count": len(report["sections"]), "source": "read_report"}
         if ws is not None:
             tools.append(FIELDS)
             info["selected_fields"] = {k: redact(ws.raw.columns[int(k[1:])]) for k in selected}
@@ -175,6 +177,9 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
 这三个工具自动沿用看板筛选。每次依据返回的汇总决定是否需要补查、澄清或结束，不重复相同请求。rate 为比例，change_pp 和 contribution_pp 为有符号百分点，保留正负号，负数可写成下降。优先直接报百分比与百分点，避免重复换算。
 仅使用本轮真实工具结果支撑数据结论。历史不足、缺失或工具失败时说明局限，不能推断因果。策略和模拟案例只供参考。
 需要报告时仅准备配置，保留人工确认。不要输出内部思维过程。"""
+    if online_review:
+        from .online_judge import ROUTING, split_decision
+        messages[0]["content"] += ROUTING
     for turn in history[-12:]:
         if turn.get("role") in ("user", "assistant"):
             messages.append({"role":turn["role"], "content":redact(turn["content"], limit=2400)})
@@ -289,7 +294,15 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
                 return "模型说明含无法核对的分析结论，请补充可用的统计范围。"
         return check_answer(text,traces,docs)
 
-    state = tool_loop(messages, tools, requester, dispatch, grounded, knowledge, verify_action=verify_action,
+    category = None
+
+    def check_response(text, traces, docs):
+        nonlocal category
+        if online_review:
+            text, category = split_decision(text)
+        return grounded(text, traces, docs)
+
+    state = tool_loop(messages, tools, requester, dispatch, check_response, knowledge, verify_action=verify_action,
                       progress=progress, react=analysis,
                       repair=True, max_calls=7, max_tools=10, seconds=100, timeout=40,
                       finish_on="edit_report" if editing else None)
@@ -337,5 +350,5 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
             return grounded(text,state["traces"],knowledge["evidence"])
 
         reply = review(reply,question,owner=owner,entry=entry,history=history,report=report,
-                       check=validate_revision,notify=review_status,send=review_send or ask)
+                       check=validate_revision,category=category,notify=review_status,send=review_send or ask)
     return reply, workflow

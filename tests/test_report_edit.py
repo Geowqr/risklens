@@ -34,7 +34,7 @@ class ReportEditTests(unittest.TestCase):
 
     def setUp(self):
         self.ws=ready()
-        opts=dict(end="2026-11", span="最近一个月",kind="月度报告",use="业务复盘",
+        opts=dict(end="2026-11", span="最近一个月",kind="月度报告",
                   fmt="Word + HTML",stages=[],dimensions=["channel"],chapters=CHAPTERS[:2])
         self.report=generate(self.ws.candidate, opts, "全部资产")
         self.report.update(artifact=self.ws.artifact_id,scope="全部资产",title="贷后风控分析报告")

@@ -40,7 +40,7 @@ class ChartTests(unittest.TestCase):
                 make_plot({**BUBBLE,**change},load)
 
     def test_report_and_rejection(self):
-        options = dict(end="2026-11",span="最近一个月",kind="月度报告",use="业务复盘",
+        options = dict(end="2026-11",span="最近一个月",kind="月度报告",
                        fmt="HTML",stages=[],dimensions=["channel"],chapters=CHAPTERS[:5])
         report = generate(self.ws.candidate,options,"测试")
         report.update(artifact=self.ws.artifact_id,scope="测试")
@@ -64,7 +64,7 @@ class ChartTests(unittest.TestCase):
         self.assertFalse(mock.call_args.kwargs["tools"])
 
     def test_report_image_followup(self):
-        options = dict(end="2026-11",span="最近一个月",kind="月度报告",use="业务复盘",
+        options = dict(end="2026-11",span="最近一个月",kind="月度报告",
                        fmt="HTML",stages=[],dimensions=["channel"],chapters=CHAPTERS[:5])
         report = generate(self.ws.candidate,options,"测试")
         report.update(artifact=self.ws.artifact_id,scope="测试")

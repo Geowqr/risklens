@@ -17,9 +17,11 @@ class SkillTests(unittest.TestCase):
     def test_group_risk_and_contribution_use_same_row(self):
         frame=pd.DataFrame({"month":["2026-11"]*5,"account_id":list("abcde"),
                             "channel":["甲","甲","甲","甲","乙"],"closing_dpd":[30,60,0,0,40]})
-        opts=dict(end="2026-11",span="最近一个月",kind="月度报告",use="业务复盘",
+        opts=dict(end="2026-11",span="最近一个月",kind="月度报告",
                   fmt="HTML",stages=[],dimensions=["channel"],chapters=skill_report.CHAPTERS[7:9])
-        result=skill_report.generate(frame,opts,"全部资产")
+        scope = skill_report.check(frame, opts)
+        self.assertEqual(scope.splitlines()[0], "月度报告 · HTML")
+        result=skill_report.generate(frame,opts,scope)
         for _,note,_ in result["sections"]:
             self.assertIn("「甲」",note)
             self.assertIn("66.67%",note)

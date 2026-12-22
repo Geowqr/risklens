@@ -110,10 +110,9 @@ def report_options(df):
     from .skill_report import CHAPTERS, STAGES
     from .portfolio import DIMENSIONS
     months = sorted(df.month.dropna().unique())
-    a, b, c = st.columns(3)
+    a, b = st.columns(2)
     kind = a.selectbox("报告类型", ["月度报告", "季度报告", "专项分析", "自定义"], **setting("kind"))
-    use = b.selectbox("报告用途", ["业务复盘", "管理层汇报", "风险监测"], **setting("purpose"))
-    fmt = c.selectbox("输出格式", ["Word + HTML", "HTML", "PDF（浏览器打印）"], **setting("fmt"))
+    fmt = b.selectbox("输出格式", ["Word + HTML", "HTML", "PDF（浏览器打印）"], **setting("fmt"))
     a, b = st.columns(2)
     end = a.selectbox("截至月份", months, **setting("end"), index=len(months)-1)
     quarterly = kind == "季度报告"
@@ -125,7 +124,7 @@ def report_options(df):
     chosen = st.multiselect("分析维度", dims, **setting("dimensions"), default=dims, format_func=DIMENSIONS.get)
     chapters = st.multiselect("报告章节", CHAPTERS, **setting("chapters"), default=CHAPTERS)
     st.caption("第 04 章覆盖 M0 至 M6+ 分布、滚动率和恢复正常率。季度报告按截至月向前取三个自然月。")
-    return dict(kind=kind, use=use, fmt=fmt, end=end, span=span, start=start, stages=stages,
+    return dict(kind=kind, fmt=fmt, end=end, span=span, start=start, stages=stages,
                 dimensions=chosen, chapters=chapters)
 
 

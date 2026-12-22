@@ -56,7 +56,7 @@ def cases():
     ws.confirm_plan(proposal_plan(initial_draft(raw)), ws.owner)
     ws.approve(ws.artifact_id, ws.file_hash, ws.owner, accepted=True)
     df = ws.candidate
-    opts = dict(kind="月度报告", use="业务复盘", fmt="HTML", end="2026-11", span="近三个月",
+    opts = dict(kind="月度报告", fmt="HTML", end="2026-11", span="近三个月",
                 dimensions=["channel"], chapters=skill_report.CHAPTERS, stages=[])
     scope = skill_report.check(df,opts)
     report = skill_report.generate(df,opts,scope)
