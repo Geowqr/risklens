@@ -2,7 +2,7 @@
 import json
 import re
 
-from .chat import TOOLS, execute_tool, tool_loop
+from .agent_loop import TOOLS, execute_tool, tool_loop
 from .data import redact
 from .field_questions import query_fields
 from .result_context import ResultContext, clean, numbers_grounded
@@ -129,6 +129,8 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
         if guess.accepted:
             info["intent_hint_only"] = guess.label
     if analysis:
+        from .task_planner import SPEC
+        tools.append(SPEC)
         tools.extend(risk_tools.specs())
         info["analysis_filters"] = clean(ws.filters) if board else {}
         info["analysis_months"] = sorted(ws.filters.get("months") or ws.candidate.month.dropna().unique().tolist())[-36:] if "month" in ws.candidate else []
@@ -174,6 +176,7 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
     if analysis:
         messages[0]["content"] += """
 意图提示只是候选，优先遵循用户原话。简单问题直接回答。跨期和归因分析先核对所需月份和口径，按需调用 compare_periods、risk_contribution、detect_anomaly。
+多维度贡献、连续多月趋势或比较并检验异常时，优先单独调用一次 create_analysis_plan，列全用户所需维度，沿用筛选。连续趋势逐月环比，贡献默认比较最后两期。单项问题直接用原工具。逐项核对返回结果，失败须说明，不能将不同维度贡献相加。
 这三个工具自动沿用看板筛选。每次依据返回的汇总决定是否需要补查、澄清或结束，不重复相同请求。rate 为比例，change_pp 和 contribution_pp 为有符号百分点，保留正负号，负数可写成下降。优先直接报百分比与百分点，避免重复换算。
 仅使用本轮真实工具结果支撑数据结论。历史不足、缺失或工具失败时说明局限，不能推断因果。策略和模拟案例只供参考。
 需要报告时仅准备配置，保留人工确认。不要输出内部思维过程。"""
@@ -303,7 +306,7 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
         return grounded(text, traces, docs)
 
     state = tool_loop(messages, tools, requester, dispatch, check_response, knowledge, verify_action=verify_action,
-                      progress=progress, react=analysis,
+                      progress=progress, react=analysis, plan_months=info.get("analysis_months"),
                       repair=True, max_calls=7, max_tools=10, seconds=100, timeout=40,
                       finish_on="edit_report" if editing else None)
     if ws is not None:
@@ -351,4 +354,9 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
 
         reply = review(reply,question,owner=owner,entry=entry,history=history,report=report,
                        check=validate_revision,category=category,notify=review_status,send=review_send or ask)
+    if state.get("plan_rows"):
+        reply["plan_rows"] = state["plan_rows"]
+        failures = [r["title"] for r in reply["plan_rows"] if r["status"]=="失败"]
+        if failures:
+            reply["text"] += "\n\n计划未完成项：" + "、".join(failures) + "。请展开计划查看原因。"
     return reply, workflow

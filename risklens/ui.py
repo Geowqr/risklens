@@ -61,7 +61,7 @@ def requester():
 
 def message(role,text,**extra):
     checkpoint()
-    from .chat import UNREADABLE_REPLY, unreadable
+    from .agent_loop import UNREADABLE_REPLY, unreadable
     if role == "assistant" and unreadable(text):
         text = UNREADABLE_REPLY
     if st.session_state.get("meter", {}).get("admin"):
@@ -196,7 +196,7 @@ def render_review(review):
 
 
 def render_history():
-    from .chat import UNREADABLE_REPLY, unreadable
+    from .agent_loop import UNREADABLE_REPLY, unreadable
     for i,item in enumerate(st.session_state.chat_display):
         role = "user" if item["role"] == "user" else "assistant"
         avatar = ":material/person:" if role == "user" else str(ASSETS / "risklens-mark.svg")
@@ -206,6 +206,9 @@ def render_history():
                     st.text(item["text"])
                 else:
                     st.markdown(UNREADABLE_REPLY if unreadable(item["text"]) else item["text"])
+                    if item.get("plan_rows"):
+                        from .plan_view import show_plan
+                        show_plan(item["plan_rows"])
                     render_review(item.get("review"))
                     for j,t in enumerate(item.get("traces",[])):
                         if t["tool"] == "search_knowledge" and "error" not in t["result"]:
@@ -684,6 +687,7 @@ def composer(active, update, pending=False):
                 st.text("、".join(names))
         preview = bool(ws and st.session_state.get("skill_result") == ("report", ws.artifact_id))
         review_slot = st.empty()
+        plan_slot = st.empty()
         text = st.text_area(
             "告诉 RiskLens 你想做什么", key="prompt_draft", max_chars=8000,
             height="content", persist_state="session", label_visibility="collapsed", disabled=bool(sending),
@@ -758,6 +762,11 @@ def composer(active, update, pending=False):
         def show_progress(label):
             update(*progress_activity(label))
             review_slot.info(label + "…", icon=":material/pending:")
+        def update_plan(rows):
+            from .plan_view import show_plan
+            with plan_slot.container():
+                show_plan(rows, live=True)
+        setattr(show_progress, "plan_update", update_plan)
         with running_turn(event):
             handle_prompt(sending, review_status=show_review, progress=show_progress)
         if st.session_state.get("turn_event") is event:

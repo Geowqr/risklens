@@ -32,7 +32,7 @@ CASES = {
         "report": ["给我撰写一份贷后分析报告"],
         "card": ["请帮忙搭一张行为评分卡"],
     },
-    "model": {
+    "offline": {
         "CLARIFY": [
             "接着上一个弄吧", "还是刚刚说的那个", "把那块处理一下", "同上", "那一项呢",
             "这列该改为日期吗？", "这是月初还是月末的？", "报表日期的格式和有没有空值都告诉我",
@@ -44,12 +44,6 @@ CASES = {
 
 
 def evaluate():
-    calls = []
-
-    def mock_model(*args, **kwargs):
-        calls.append(1)
-        return {"intent": "CLARIFY"}
-
     counts, mismatches = Counter(), []
     start = perf_counter()
     for layer, groups in CASES.items():
@@ -58,17 +52,17 @@ def evaluate():
                 diagnostics = {}
                 result, origin = route(question, stage="DASHBOARD_READY",
                                        columns=["合同号","报表日期","渠道","产品","当前年龄"],
-                                       request=mock_model, diagnostics=diagnostics)
+                                       diagnostics=diagnostics)
                 actual = result.operation or result.skill or result.intent
                 counts[origin] += 1
                 if (layer, expected) != (origin, actual):
                     mismatches.append((question, layer, expected, origin, actual, diagnostics))
-    return counts, mismatches, len(calls), perf_counter()-start
+    return counts, mismatches, 0, perf_counter()-start
 
 
 if __name__ == "__main__":
     counts, mismatches, calls, elapsed = evaluate()
-    print(f"共 {sum(counts.values())} 例，规则 {counts['rule']}，向量 {counts['vector']}，模拟模型调用 {calls}，"
+    print(f"共 {sum(counts.values())} 例，规则 {counts['rule']}，向量 {counts['vector']}，离线澄清 {counts['offline']}，"
           f"与预期不符 {len(mismatches)}，用时 {elapsed:.3f} 秒。")
     for item in mismatches:
         print(*item)
