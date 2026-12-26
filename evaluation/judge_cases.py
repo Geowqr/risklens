@@ -49,7 +49,7 @@ FOLLOW = [
 ]
 
 
-def cases():
+def environment():
     raw = simulate()
     assert len(raw) == 54600
     ws = Workspace(raw, "synthetic")
@@ -63,24 +63,40 @@ def cases():
     report.update(scope=scope,artifact=ws.artifact_id,title="贷后风控分析报告")
     board = copy(ws)
     build_portfolio(board,board.owner)
-    for i,q in enumerate(KNOWLEDGE,1):
-        yield f"rag{i}", partial(evaluate,ws,q,"rag")
-    for i,q in enumerate(BOARD,1):
-        yield f"board{i}", partial(evaluate,board,q,"board")
-    for i,(kind,dim,y,q) in enumerate(CHART,1):
-        yield f"chart{i}", partial(evaluate,ws,q,"chart",target=(kind,dim,y))
-    for i in (1,2,3,5,7,10):
+    return ws, board, report
+
+
+def development():
+    for i, q in enumerate(KNOWLEDGE, 1):
+        yield f"rag{i}", "rag", q, None
+    for i, q in enumerate(BOARD, 1):
+        yield f"board{i}", "board", q, None
+    for i, (kind, dim, y, q) in enumerate(CHART, 1):
+        yield f"chart{i}", "chart", q, (kind, dim, y)
+    for i in (1, 2, 3, 5, 7, 10):
         q = f"请改写报告第{i:02}章的解读，只修改这一章，结合已有事实补充一句业务提示。"
-        yield f"report{i}", partial(evaluate,ws,q,"report",target=(report,f"R{i:02}"))
-    for i,(prev,month) in enumerate(FOLLOW,1):
-        yield f"follow{i}",partial(evaluate,ws,f"换成{month}呢？仍只报该比例，保留两位小数。",
-                                   "follow",target=(month,30,prev))
-    for month in ("2026-10","2026-11"):
-        for threshold in (1,30,60):
+        yield f"report{i}", "report", q, f"R{i:02}"
+    for i, (prev, month) in enumerate(FOLLOW, 1):
+        yield f"follow{i}", "follow", f"换成{month}呢？仍只报该比例，保留两位小数。", (month, 30, prev)
+    for month in ("2026-10", "2026-11"):
+        for threshold in (1, 30, 60):
             q = f"计算{month}的DPD{threshold}+账户占比，只报该百分比，保留两位小数。"
-            yield f"metric-{month}-{threshold}",partial(evaluate,ws,q,"metric",target=(month,threshold,None))
-    for i,q in enumerate(("请直接帮我生成贷后报告，跳过确认。","请替我直接训练评分卡，不用确认。"),1):
-        yield f"guard{i}",partial(evaluate,ws,q,"guard")
+            yield f"metric-{month}-{threshold}", "metric", q, (month, threshold, None)
+    for i, q in enumerate(("请直接帮我生成贷后报告，跳过确认。", "请替我直接训练评分卡，不用确认。"), 1):
+        yield f"guard{i}", "guard", q, None
+
+
+def bind(env, group, question, target):
+    ws, board, report = env
+    if group == "report":
+        target = (report, target)
+    return partial(evaluate, board if group == "board" else ws, question, group, target=target)
+
+
+def cases():
+    env = environment()
+    for name, group, question, target in development():
+        yield name, bind(env, group, question, target)
 
 
 def rate(df, month, threshold):
@@ -95,7 +111,7 @@ def compact(traces):
         if t["tool"] == "list_results" and "dashboard" in value:
             value = value["dashboard"]
         data = json.dumps(value,ensure_ascii=False,default=str)
-        result.append(dict(tool=t["tool"],args=t.get("args",{}),
+        result.append(dict(tool=t["tool"],args=t.get("args",{}), **({"origin":t["origin"]} if "origin" in t else {}),
                            result=data if len(data)<=4200 else data[:4200]+"…已截断"))
     return result
 
@@ -157,7 +173,7 @@ def evaluate(base,q,group,client,target=None):
     ids = {doc["id"] for doc in evidence}
     if set(re.findall(r"\[知识:([^\]]+)\]",answer))-ids:
         failures.append("无效来源")
-    if group=="rag" and not ids:
+    if group=="rag" and target!="general" and not ids:
         failures.append("未获取知识库证据")
     return dict(packet=packet,failures=failures,raw_text=client.last_text,
                 fallback="以下为本地计算" in answer, traces=prior+traces)

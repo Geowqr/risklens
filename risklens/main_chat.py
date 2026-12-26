@@ -164,7 +164,7 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
                           {"task":{"type":"string","enum":tasks}}, ["task"]))
     tools.extend(tool for tool in TOOLS if tool["function"]["name"] in allowed)
     hints = {
-        "knowledge":"当前是知识库问答。项目条目可调用 search_knowledge，普通问题直接答。",
+        "knowledge":"当前是知识库问答。项目指标、字段和业务口径必须依据已提供的证据或调用 search_knowledge，证据不足须说明。通用算术与普通问题可直接答。",
         "panel":"当前是看板组件对话。涉及当前图表数据必须用 read_panel，多批次按相同 MOB 比较。其他话题直接答。",
         "filter":"当前是筛选对话。pending_filter 为尚未应用的实际草稿。任何补充、修改及重置必须本轮调用 prepare_workflow(task=filter)，口头答复不会更新。多个阶段默认并集。用户可以随时改聊其他话题。",
         "correction":"当前是提交选中字段纠错入口。只有明确的纠错说明才能提出修正。"
@@ -183,12 +183,22 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
     if online_review:
         from .online_judge import ROUTING, split_decision
         messages[0]["content"] += ROUTING
+    from .metric_evidence import CHANNEL_UNITS, HINT, definition_ids, preload, validate_definition
+    required = () if editing else definition_ids(question, entry)
+    knowledge = preload(required) if required else {"evidence": [], "sources": []}
+    initial = []
+    if required:
+        info["metric_evidence"] = [{k:d[k] for k in ("id","title","text")} for d in knowledge["evidence"]]
+        messages[0]["content"] += HINT
+        if {"contribution", "dpd30"}.issubset(required):
+            messages[0]["content"] += CHANNEL_UNITS
+        initial.append({"tool":"search_knowledge", "origin":"local_preload",
+                        "args":{"ids":list(required)}, "result":dict(knowledge)})
     for turn in history[-12:]:
         if turn.get("role") in ("user", "assistant"):
             messages.append({"role":turn["role"], "content":redact(turn["content"], limit=2400)})
     messages.append({"role":"user", "content":"当前会话状态（元数据）" + json.dumps(info, ensure_ascii=False)
                      + "\n用户提问\n" + redact(question, limit=8000)})
-    knowledge = {"evidence": [], "sources": []}
     results = None
     workflow = None
     preview_read = False
@@ -295,7 +305,13 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
                            and "error" not in t["result"] for t in traces)
             if not measured and re.search(r"\d+(?:\.\d+)?(?:%|％|个百分点)|(?:本月|实际|主要).{0,12}(?:上升|下降|来自|导致)",text):
                 return "模型说明含无法核对的分析结论，请补充可用的统计范围。"
-        return check_answer(text,traces,docs)
+        checked = check_answer(text,traces,docs)
+        if required and not docs:
+            return "未检索到可核实的项目口径，请补充指标名称或计算范围。"
+        if "contribution" in required and "dpd30" in required and all(
+                t["tool"] == "search_knowledge" for t in traces):
+            return validate_definition(checked, docs)
+        return checked
 
     category = None
 
@@ -309,8 +325,10 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
                       progress=progress, react=analysis, plan_months=info.get("analysis_months"),
                       repair=True, max_calls=7, max_tools=10, seconds=100, timeout=40,
                       finish_on="edit_report" if editing else None)
+    if initial:
+        state["traces"][:0] = initial
     if ws is not None:
-        event(ws, "chat", model_calls=state["model_calls"], tool_calls=state["tool_calls"],
+        event(ws, "chat", model_calls=state["model_calls"], tool_calls=state["tool_calls"] + len(initial),
               knowledge_hits=len(knowledge["evidence"]), active_ms=state["active_ms"])
     text = state["text"]
     if text.startswith("模型说明含无法"):
