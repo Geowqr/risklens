@@ -16,6 +16,7 @@ page=st.navigation([home,work,board,report,files],position="hidden")
 if st.query_params.get("timing") == "1":
     st.html(ASSETS / "startup-timing.html", unsafe_allow_javascript=True)
 st.html(ASSETS / "conversation.css")
+st.html(ASSETS / "table-menu.html", unsafe_allow_javascript=True)
 init()
 identified = begin()
 if identified:

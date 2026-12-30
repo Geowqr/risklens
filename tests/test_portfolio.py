@@ -45,7 +45,14 @@ class PortfolioTests(unittest.TestCase):
         frame=pd.DataFrame({"account_id":list("abcdefg"),"month":"2026-11","currency":"CNY",
                             "closing_dpd":[0,1,29,30,59,60,None],
                             "closing_principal_balance":[100,20,20,10,None,50,900]})
-        totals=named(build_report(frame).pages[0],"月度资产质量汇总").iloc[0]
+        from risklens.portfolio_view import display_table
+        panel = next(p for p in build_report(frame).pages[0] if p.title=="月度资产质量汇总")
+        shown = display_table(panel)
+        self.assertNotIn("有效DPD合同数", shown.columns)
+        self.assertEqual(shown.iloc[0]["合同数"], 7)
+        self.assertEqual(shown.iloc[0]["逾期合同数"], 5)
+        self.assertEqual(shown.iloc[0]["逾期账户率"], "83.33%")
+        totals=panel.data.iloc[0]
         self.assertEqual(totals["有效DPD合同数"],6)
         for threshold,expected,exposure in [(1,5/6,.5),(30,3/6,.3),(60,1/6,.25)]:
             key=f"dpd{threshold}plus"

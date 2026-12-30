@@ -1,0 +1,51 @@
+<script>
+(() => {
+  if (window.riskLensTableMenu) return;
+  const labels = new Map(Object.entries({
+    "Sort ascending": "升序排列", "Sort descending": "降序排列",
+    Statistics: "统计信息", Format: "显示格式", Autosize: "自适应列宽",
+    "Pin column": "固定列", "Unpin column": "取消固定列", "Hide column": "隐藏列",
+    Automatic: "自动", Localized: "本地格式", Plain: "普通数字", Compact: "简写",
+    Dollar: "美元", Euro: "欧元", Yen: "日元", Percent: "百分比",
+    Scientific: "科学计数法", Accounting: "会计格式", Duration: "时长",
+    Distance: "相对时间", Calendar: "日历",
+    Values: "有效值数", Empty: "空值数", Distinct: "不同值数",
+    Average: "平均值", "Standard deviation": "标准差", Minimum: "最小值",
+    "25th percentile": "第 25 百分位数", Median: "中位数",
+    "75th percentile": "第 75 百分位数", Maximum: "最大值", Sum: "总和",
+    "Minimum length": "最短长度", "Maximum length": "最长长度",
+    "Average length": "平均长度", Range: "范围", "No data": "暂无数据",
+    "Based on sample": "基于抽样数据"
+  }));
+  // Streamlit 1.68 mounts these popovers outside the table. Keep column
+  // names, chart categories and metric values out of the translation scope.
+  const menus = '[data-testid="stDataFrameColumnMenu"], .stDataFrameColumnFormattingMenu, .stDataFrameStatisticsMenu';
+  function translate(menu) {
+    const copy = menu.querySelector('[aria-label="Copy column name"]');
+    if (copy) copy.title = copy.ariaLabel = "复制列名";
+    const list = menu.querySelector('[aria-label="Dataframe column menu"]');
+    if (list) list.ariaLabel = "表格列菜单";
+    const walker = document.createTreeWalker(menu, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const label = labels.get(node.data);
+      if (!label) continue;
+      if (node.parentElement.closest('[role="menuitem"], .stDataFrameColumnFormattingMenu, [data-testid="stDataFrameStatisticsMetrics"] > * > :first-child')
+          || ["No data", "Based on sample"].includes(node.data) && menu.matches(".stDataFrameStatisticsMenu") && !node.parentElement.closest("svg")) {
+        node.data = label;
+      }
+    }
+  }
+  window.riskLensTableMenu = new MutationObserver(records => {
+    for (const record of records) {
+      for (const element of record.addedNodes) {
+        if (element.nodeType !== Node.ELEMENT_NODE) continue;
+        const menu = element.closest(menus);
+        if (menu) translate(menu);
+        else element.querySelectorAll(menus).forEach(translate);
+      }
+    }
+  });
+  window.riskLensTableMenu.observe(document.body, {childList: true, subtree: true});
+})();
+</script>

@@ -29,7 +29,8 @@ def formatted(value,unit):
 
 
 def display_table(panel):
-    out = panel.data.copy()
+    # Keep the denominator in panel.data for analysis and coverage checks.
+    out = panel.data.drop(columns=["有效DPD合同数"], errors="ignore")
     for c in out:
         if (panel.kind=="vtable" and c.startswith("MOB")) or c.endswith(("占比","率")):
             out[c] = out[c].map(lambda v:formatted(v,"%"))

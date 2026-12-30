@@ -97,7 +97,7 @@ def overview(page, history, latest, currency):
         frequency = pd.crosstab(groups.month,groups["层级"],normalize="index")
         frequency = frequency.reindex(columns=BUCKETS,fill_value=0).rename_axis("观察月").reset_index()
         panel(page,"逾期账龄结构","stack",frequency,"M1 为 1–30 天，M2 为 31–60 天，M3 为 61–90 天，M4+ 为 91 天及以上。","%")
-    panel(page,"月度资产质量汇总","table",series,"金额列按同一币种统计；DPD 缺失的合同仅进入合同总数。")
+    panel(page,"月度资产质量汇总","table",series,"金额按同一币种统计。逾期天数缺失的合同计入合同总数，不参与逾期率计算。")
 
 
 def segments(page, latest):
