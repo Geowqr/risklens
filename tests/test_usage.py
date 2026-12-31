@@ -47,7 +47,7 @@ class UsageTests(unittest.TestCase):
         self.assertFalse(app.sidebar.button)
         app.button[0].click().run()
         self.assertTrue(app.button(key="terms_accept").disabled)
-        app.checkbox(key="terms_check").check().run()
+        app.checkbox(key="terms_check").check(); app.checkbox(key="privacy_check").check(); app.checkbox(key="data_check").check().run()
         app.button(key="terms_accept").click().run()
         self.assertTrue(app.button(key="terms_open"))
         app.button(key="terms_open").click().run()
@@ -60,7 +60,7 @@ class UsageTests(unittest.TestCase):
         with patch.object(Ledger, "consent", side_effect=QuotaError):
             app = fresh_app(self).run()
             # Fresh visitors only need the ledger when submitting consent.
-            app.checkbox(key="terms_check").check().run()
+            app.checkbox(key="terms_check").check(); app.checkbox(key="privacy_check").check(); app.checkbox(key="data_check").check().run()
             app.button(key="terms_accept").click().run()
             self.assertTrue(app.error)
             self.assertFalse(app.sidebar.button)
@@ -111,19 +111,19 @@ class UsageTests(unittest.TestCase):
             self.assertEqual(self.db.read("a")["turns"],0)
 
     def test_admin_and_global_budget(self):
-        for i in range(20):
+        for i in range(10):
             with patch("risklens.usage.time.time",return_value=96000+61*i):
                 self.call(task=str(i))
         with patch("risklens.usage.time.time",return_value=98000):
             with self.assertRaises(QuotaError):self.call(task="21")
-            with self.db.transaction() as q:q("UPDATE risklens_usage SET micro_yuan=500000")
+            with self.db.transaction() as q:q("UPDATE risklens_usage SET micro_yuan=1000000")
             with self.assertRaises(QuotaError):self.call(visitor="b")
             client=Mock()
             for _ in range(25):
                 meter_call(client,dict(messages=[],max_tokens=3000),dict(self.user,admin=True),"chat")
             self.assertEqual(client.chat.completions.create.call_count,25)
             self.assertNotIn("max_tokens",client.chat.completions.create.call_args.kwargs)
-            self.assertEqual(self.db.read("a")["calls"],20)
+            self.assertEqual(self.db.read("a")["calls"],10)
 
     def test_developer_ui(self):
         from tests.consent_helper import agreed_app
@@ -200,7 +200,7 @@ class UsageTests(unittest.TestCase):
             ui.session_state = Session()
             view.begin()
             view.sidebar()
-            self.assertIn("19 / 20", ui.html.call_args.args[0])
+            self.assertIn("9 / 10", ui.html.call_args.args[0])
             self.assertIn("75%", ui.html.call_args.args[0])
             self.assertIsNone(view.verified_uid("different-secret", token))
 
@@ -240,7 +240,7 @@ class UsageTests(unittest.TestCase):
             self.db.reserve(self.user,122000,750,(2,8,2),"chat")
             sidebar()
             html=st.html.call_args.args[0]
-            self.assertIn("19 / 20",html)
+            self.assertIn("9 / 10",html)
             self.assertIn("75%",html)
             self.assertNotIn("¥",html)
 

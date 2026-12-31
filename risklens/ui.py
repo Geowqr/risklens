@@ -64,7 +64,7 @@ def message(role,text,**extra):
     from .agent_loop import UNREADABLE_REPLY, unreadable
     if role == "assistant" and unreadable(text):
         text = UNREADABLE_REPLY
-    if st.session_state.get("meter", {}).get("admin"):
+    if not extra.get("memory_command") and st.session_state.get("meter", {}).get("admin"):
         extra["developer_only"] = True
     st.session_state.chat_display.append({"id":secrets.token_hex(8),"role":role,"text":text,**extra})
 
@@ -412,6 +412,12 @@ def analysis_card(ws, owner, actions, update):
 
 def handle_prompt(text, selected_sources=None, *, correction=False, answering=False, review_status=None, progress=None):
     from .advisor import advise_fields
+    from .memory import command, recall
+    if not correction and not answering:
+        result = command(text, st.session_state.get("meter"))
+        if result is not None:
+            message("assistant", result, memory_command=True)
+            return
     from .conversation import answer_lookup, filter_proposal, quick_metric
     from .router import protected_action, route
     from .runtime import event
@@ -483,7 +489,8 @@ def handle_prompt(text, selected_sources=None, *, correction=False, answering=Fa
             preview = bool(ws and focus == "report" and
                            st.session_state.get("skill_result") == ("report", ws.artifact_id))
             agent_reply, workflow = converse(
-                ws, owner, text, history=history, draft=st.session_state.get("field_draft"),
+                ws, owner, text, history=history, preferences=recall(st.session_state.get("meter")),
+                draft=st.session_state.get("field_draft"),
                 selected=selected_sources, report=report, card=card, focus=focus, report_preview=preview,
                 config=active_config(st.session_state, ws), entry="correction" if correction else "main",
                 review_status=review_status, progress=progress)
@@ -693,7 +700,7 @@ def composer(active, update, pending=False):
             height="content", persist_state="session", label_visibility="collapsed", disabled=bool(sending),
             placeholder=("在这里描述绘图需求或修改图表，例如：绘制账龄曲线…" if st.session_state.get("task_skill")=="chart" else
                          "可直接修改报告，例如：给每章补充解读，或精简第 02 章的解读…" if preview else
-                         "继续提问，或说明需要调整的内容…" if active else "直接提问，或添加数据表进行分析…"),
+                         "继续提问，或说明需要调整的内容…" if active else "直接提问，或添加数据表进行分析。发送 /记忆 查看偏好设置。"),
         )
         with st.container(horizontal=True, vertical_alignment="center", gap="xxsmall", key="composer_tools"):
             if pending:
@@ -943,7 +950,9 @@ def knowledge_panel():
                     from .main_chat import converse
                     _, owner = current()
                     history = st.session_state.setdefault("knowledge_turns", [])
-                    result, _ = converse(None, owner, question, history=history, entry="knowledge")
+                    from .memory import recall
+                    result, _ = converse(None, owner, question, history=history, entry="knowledge",
+                                         preferences=recall(st.session_state.get("meter")))
                     history.extend([{"role":"user","content":question},{"role":"assistant","content":result["text"]}])
                     del history[:-12]
                     st.session_state.knowledge_answer = result

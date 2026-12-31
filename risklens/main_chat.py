@@ -81,7 +81,7 @@ def check_answer(text, traces, docs):
 
 def converse(ws, owner, question, *, history=(), draft=None, selected=(), report=None, focus=None,
              entry="main", panel=None, requester=None, config=None, card=None, filter_draft=None,
-             report_preview=False, review_status=None, review_send=None, progress=None):
+             report_preview=False, preferences=None, review_status=None, review_send=None, progress=None):
     from provider import request
     # Injected clients (offline benchmark and tests) own their own review policy.
     live = requester is None
@@ -194,6 +194,8 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
             messages[0]["content"] += CHANNEL_UNITS
         initial.append({"tool":"search_knowledge", "origin":"local_preload",
                         "args":{"ids":list(required)}, "result":dict(knowledge)})
+    from .memory import hint
+    messages[0]["content"] += hint(preferences)
     for turn in history[-12:]:
         if turn.get("role") in ("user", "assistant"):
             messages.append({"role":turn["role"], "content":redact(turn["content"], limit=2400)})

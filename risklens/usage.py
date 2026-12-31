@@ -5,7 +5,8 @@ from chinese_calendar import is_holiday
 import secrets
 import sqlite3
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
+from functools import lru_cache
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -26,7 +27,12 @@ def day(now):
 # Ledger units are micro-yuan. Rates are CNY per million tokens.
 PERSONAL_LIMIT = 1_000_000
 SITE_LIMIT = 10_000_000
-TURN_LIMIT = 20
+TURN_LIMIT = 10
+GOOGLE_LIMIT = 30
+
+
+def task_limit(user):
+    return GOOGLE_LIMIT if user.get("google") else TURN_LIMIT
 
 
 def flash_rates(now):
@@ -40,44 +46,62 @@ def flash_rates(now):
     return (2, 8, 0.04) if peak else (1, 4, 0.02)
 
 
+@lru_cache(maxsize=2)
+def _pool(url):
+    import atexit
+    from psycopg_pool import ConnectionPool
+    pool = ConnectionPool(url, min_size=0, max_size=4, timeout=14, max_idle=90,
+                          kwargs={"connect_timeout": 8, "sslmode": "require",
+                                  "prepare_threshold": None}, open=True)
+    atexit.register(pool.close)
+    return pool
+
+
 class Ledger:
-    def __init__(self, url="", path=None):
+    def __init__(self, url="", path=None, *, local_neon=False):
+        self.local_neon = local_neon
         self.url = url
         self.path = Path(path or Path(__file__).resolve().parents[1]/"runtime"/"usage.sqlite3")
 
     @contextmanager
     def transaction(self):
-        db = None
         try:
-            if self.url:
-                import psycopg
-                db = psycopg.connect(self.url, connect_timeout=6, sslmode="require")
-                db.execute("SET LOCAL lock_timeout = '5s'")
-                db.execute("SELECT pg_advisory_xact_lock(360041781)")
-            else:
-                self.path.parent.mkdir(exist_ok=True, parents=True)
-                db = sqlite3.connect(self.path, timeout=5)
-                db.execute("BEGIN IMMEDIATE")
-            def sql(q, args=()):
-                return db.execute(q.replace("?", "%s") if self.url else q, args)
-            sql("""CREATE TABLE IF NOT EXISTS risklens_usage(
-                id TEXT PRIMARY KEY, d TEXT NOT NULL, created DOUBLE PRECISION NOT NULL,
-                visitor TEXT NOT NULL, network TEXT NOT NULL, task TEXT NOT NULL,
-                turns INTEGER NOT NULL, purpose TEXT NOT NULL, input_tokens BIGINT NOT NULL,
-                output_tokens BIGINT NOT NULL, micro_yuan BIGINT NOT NULL, status TEXT NOT NULL)""")
-            sql("CREATE INDEX IF NOT EXISTS risklens_day ON risklens_usage(d,visitor)")
-            sql("CREATE INDEX IF NOT EXISTS risklens_usage_created ON risklens_usage(created)")
-            yield sql
-            db.commit()
+            with ExitStack() as stack:
+                if self.local_neon and not self.url:
+                    raise QuotaError("本地测试缺少 Neon 配置，已停止连接。")
+                if self.url:
+                    db = stack.enter_context(_pool(self.url).connection())
+                    # Pipeline setup and writes. Fetches synchronize before quota decisions.
+                    stack.enter_context(db.pipeline())
+                    db.execute("SET LOCAL lock_timeout = '5s'")
+                    if self.local_neon:
+                        db.execute("SET LOCAL search_path TO risklens_v5_local")
+                        db.execute("SELECT pg_advisory_xact_lock(360041785)")
+                    else:
+                        db.execute("SELECT pg_advisory_xact_lock(360041781)")
+                else:
+                    self.path.parent.mkdir(exist_ok=True, parents=True)
+                    db = sqlite3.connect(self.path, timeout=5)
+                    stack.callback(db.close)
+                    db.execute("BEGIN IMMEDIATE")
+                def sql(q, args=()):
+                    return db.execute(q.replace("?", "%s") if self.url else q, args)
+                sql("""CREATE TABLE IF NOT EXISTS risklens_usage(
+                    id TEXT PRIMARY KEY, d TEXT NOT NULL, created DOUBLE PRECISION NOT NULL,
+                    visitor TEXT NOT NULL, network TEXT NOT NULL, task TEXT NOT NULL,
+                    turns INTEGER NOT NULL, purpose TEXT NOT NULL, input_tokens BIGINT NOT NULL,
+                    output_tokens BIGINT NOT NULL, micro_yuan BIGINT NOT NULL, status TEXT NOT NULL)""")
+                sql("CREATE INDEX IF NOT EXISTS risklens_day ON risklens_usage(d,visitor)")
+                sql("CREATE INDEX IF NOT EXISTS risklens_usage_created ON risklens_usage(created)")
+                yield sql
+                if not self.url:
+                    db.commit()
         except QuotaError:
             raise
         except Exception:
             raise QuotaError(UNAVAILABLE) from None
-        finally:
-            if db is not None:
-                db.close()
 
-    def consent(self, visitor, version, *, decision=None, snapshot=None):
+    def consent(self, visitor, version, *, decision=None, snapshot=None, guest=None, handoff=None):
         """Read, grant or revoke this visitor's agreement, independently of usage."""
         now = time.time()
         with self.transaction() as sql:
@@ -85,25 +109,50 @@ class Ledger:
                 visitor TEXT PRIMARY KEY, version TEXT NOT NULL,
                 accepted_at DOUBLE PRECISION NOT NULL, expires_at DOUBLE PRECISION NOT NULL)""")
             sql("CREATE INDEX IF NOT EXISTS risklens_consent_expiry ON risklens_consent(expires_at)")
+            from .accounts import schema, login_schema, consume_login
+            schema(sql)
+            login_schema(sql)
+            sql("DELETE FROM risklens_login_choices WHERE created<=?", (now-600,))
+            if decision is False:
+                sql("DELETE FROM risklens_login_choices WHERE guest=?", (visitor,))
+            choice = None
+            if handoff and guest and visitor.startswith("google:") and decision is None:
+                choice = consume_login(sql, guest, version, now, handoff)
+            sql("""DELETE FROM risklens_accounts WHERE account IN
+                   (SELECT visitor FROM risklens_consent WHERE expires_at<=? OR version<>?)""", (now, version))
+            if decision is False:
+                sql("DELETE FROM risklens_accounts WHERE account=?", (visitor,))
+            from .memory import cleanup
+            cleanup(sql, now, visitor if decision is False else None)
             # Also run on reads so a quiet deployment catches up on its first visit.
             sql("DELETE FROM risklens_consent WHERE expires_at<=?", (now,))
             sql("DELETE FROM risklens_usage WHERE created<=?", (now-RETENTION,))
             if decision is False:
                 sql("DELETE FROM risklens_consent WHERE visitor=?", (visitor,))
                 return False
+            # A returning account keeps its original expiry, including when opting in.
+            if decision is None:
+                row = sql("""SELECT expires_at FROM risklens_consent
+                             WHERE visitor=? AND version=? AND expires_at>?""",
+                          (visitor,version,now)).fetchone()
+                if row:
+                    expiry = row[0]
+                elif choice is not None:
+                    decision = True
+                else:
+                    return False
             if decision is True:
                 sql("""INSERT INTO risklens_consent(visitor,version,accepted_at,expires_at)
                        VALUES (?,?,?,?) ON CONFLICT(visitor) DO UPDATE SET
                        version=excluded.version, accepted_at=excluded.accepted_at,
                        expires_at=excluded.expires_at""", (visitor, version, now, now+RETENTION))
                 expiry = now + RETENTION
-            else:
-                row = sql("""SELECT expires_at FROM risklens_consent
-                          WHERE visitor=? AND version=? AND expires_at>?""",
-                       (visitor, version, now)).fetchone()
-                if not row:
-                    return False
-                expiry = row[0]
+            if guest and visitor.startswith("google:"):
+                from .accounts import attach
+                attach(sql, visitor, guest, now)
+                if choice:
+                    sql("UPDATE risklens_accounts SET memory_version=?,memory_since=? WHERE account=?",
+                        (version,now,visitor))
             if snapshot is not None:
                 snapshot.update(expiry=expiry, now=now, data=self.totals(sql, day(now), visitor))
             return True
@@ -114,7 +163,11 @@ class Ledger:
                     coalesce(sum(micro_yuan),0),count(distinct visitor)
                     FROM risklens_usage WHERE d=?""" + (" AND visitor=?" if visitor else ""),
                   (today,visitor) if visitor else (today,)).fetchone()
-        return dict(zip(("calls","turns","tokens","cost","visitors"),map(int,row)))
+        result = dict(zip(("calls","turns","tokens","cost","visitors"),map(int,row)))
+        if visitor and visitor.startswith("google:"):
+            result["turns"] += sql("SELECT count(*) FROM risklens_guest_tasks WHERE d=? AND account=?",
+                                   (today,visitor)).fetchone()[0]
+        return result
 
     def read(self, visitor, admin=False):
         with self.transaction() as sql:
@@ -158,13 +211,13 @@ class Ledger:
             if n >= 20:
                 raise QuotaError("本次任务模型调用过多，请简化要求后重试。")
             turn = int(not n and not user.get("followup"))
-            if turn and mine["turns"] >= TURN_LIMIT:
+            if turn and mine["turns"] >= task_limit(user):
                 raise QuotaError(LIMIT)
             if turn:
                 recent = sql("""SELECT count(*) FROM risklens_usage
                     WHERE visitor=? AND turns=1 AND created>?""",(visitor,now-60)).fetchone()[0]
                 if recent >= 5:
-                    raise QuotaError("每分钟最多发起 5 轮模型对话，请稍后再试。")
+                    raise QuotaError("每分钟最多发起 5 个模型任务，请稍后再试。")
                 if network:
                     count = sql("""SELECT count(*) FROM risklens_usage
                         WHERE network=? AND created>? AND turns=1""",(network,now-60)).fetchone()[0]

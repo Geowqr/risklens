@@ -76,6 +76,15 @@
 .st-key-terms_open button p { font-size: .8rem; }
 .st-key-terms_open button:hover p { text-decoration: underline; }
 .st-key-terms_body { max-height: 45dvh; }
+.st-key-google_benefits {
+    background: linear-gradient(145deg, #9271cf18, #9271cf08);
+    border-color: #967cda52;
+}
+.st-key-google_benefits strong, .st-key-google_benefits strong span {
+    font-size: 1.3rem; font-weight: 750; line-height: 1.55;
+}
+.st-key-google_benefits strong span { color: color-mix(in srgb, currentColor 50%, #9662ff) !important; font-size: 1.4rem; }
+.st-key-google_benefits .st-key-google_login button { min-height: 2.65rem; }
 .rl-quota { display: grid; gap: .55rem; font-size: .875rem; line-height: 1.4; }
 .rl-quota label {
     display: grid; grid-template-columns: 1fr auto; gap: .3rem;

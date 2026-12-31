@@ -257,7 +257,9 @@ def interpret_panel(panel, ws, owner):
     def online_answer(question, history):
         from .usage_view import new_task
         new_task()
-        answer, _ = converse(ws, owner, question, history=history, panel=payload, entry="panel")
+        from .memory import recall
+        answer, _ = converse(ws, owner, question, history=history, panel=payload, entry="panel",
+                             preferences=recall(st.session_state.get("meter")))
         return {"analysis":answer["text"], "route":"agent", "style":"normal", "review":answer.get("review"),
                 "sources":re.findall(r"\[知识:([^\]]+)\]",answer["text"]),
                 "knowledge_context":answer.get("knowledge_context")}

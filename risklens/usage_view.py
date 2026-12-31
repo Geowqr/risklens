@@ -7,7 +7,8 @@ import secrets
 import time
 import streamlit as st
 from datetime import datetime
-from .usage import CST, PERSONAL_LIMIT, TURN_LIMIT, Ledger, QuotaError, day, UNAVAILABLE
+from . import accounts
+from .usage import CST, PERSONAL_LIMIT, task_limit, Ledger, QuotaError, day, UNAVAILABLE
 
 
 def setting(key):
@@ -49,6 +50,32 @@ def browser_cookie(token=""):
     return result.result
 
 
+_login_bridge = st.components.v2.component("risklens_login_choice", js="""
+export default function({data, setStateValue, parentElement}) {
+    const key = "risklens_login_ticket";
+    let result = "";
+    try {
+        if (data.ticket) {
+            sessionStorage.setItem(key, data.ticket);
+            result = sessionStorage.getItem(key) === data.ticket ? "saved" : "blocked";
+        } else {
+            const el = parentElement.host || parentElement;
+            if (el.__returned) return;
+            el.__returned = true;
+            result = sessionStorage.getItem(key) || "";
+            sessionStorage.removeItem(key);
+        }
+    } catch { result = "blocked"; }
+    setStateValue("result", result);
+}
+""")
+
+
+def login_ticket(ticket=""):
+    return _login_bridge(key="login_write" if ticket else "login_read",
+                         data={"ticket": ticket}, on_result_change=lambda: None).result
+
+
 def verified_uid(secret, cookie):
     if not isinstance(cookie, str) or not re.fullmatch(r"[0-9a-f]{32}\.[0-9a-f]{64}", cookie):
         return None
@@ -63,6 +90,21 @@ def begin():
     state = st.session_state
     url = setting("NEON_DATABASE_URL")
     secret = setting("VISITOR_SECRET") or setting("MODEL_API_KEY") or "local-demo"
+    _, local = accounts.config()
+    try:
+        account = accounts.identity()
+    except ValueError as error:
+        st.error(str(error))
+        if st.button("退出登录", key="google_invalid"):
+            accounts.logout()
+        st.stop()
+    if "account_key" in state and state.account_key != account:
+        event = state.get("turn_event")
+        if event is not None:
+            event.set()
+        state.clear()
+        st.rerun()
+    state.account_key = account
     if "visitor_id" not in state:
         uid = verified_uid(secret, st.context.cookies.get("risklens_v1"))
         if not uid:
@@ -70,10 +112,28 @@ def begin():
             if cookie is None:
                 return False
             uid = verified_uid(secret, cookie)
-        state.new_visitor = not uid
+        state.new_visitor = not uid and not account
         state.visitor_id = uid or secrets.token_hex(16)
     uid = state.visitor_id
     state.visitor_token = uid+"."+digest(secret,"cookie:"+uid)
+    if not account and state.get("login_departure"):
+        ticket = state.login_departure
+        saved = browser_cookie(state.visitor_token)
+        stored = login_ticket(ticket)
+        if saved is None or stored is None:
+            st.caption("正在准备 Google 登录…")
+            st.stop()
+        state.pop("login_departure", None)
+        if saved == stored == "saved":
+            st.login()
+            st.stop()
+        st.warning("浏览器未能保存本次选择。请允许本站 Cookie 和标签页存储后重试。")
+    if account and "login_return" not in state:
+        issued = st.user.get("iat")
+        token = login_ticket() if issued and st.context.cookies.get("risklens_v1") else ""
+        if token is None:
+            return False
+        state.login_return = (token, issued) if token and token != "blocked" else None
     ip = str(st.context.ip_address or "")
     previous = state.get("meter",{})
     password = setting("ADMIN_PASSWORD")
@@ -82,7 +142,10 @@ def begin():
     base = (2,8) if "flash" in model else (9,27)
     rates = tuple(int(setting(key)) if setting(key).isdigit() and 0<int(setting(key))<=100000 else value
                   for key,value in zip(("PRICE_INPUT_CNY_M","PRICE_OUTPUT_CNY_M"),base))
-    state.meter = dict(ledger=Ledger(url),rates=(*rates,rates[0]), visitor=digest(secret,"id:"+uid),
+    guest = digest(secret,"id:"+uid)
+    ledger = Ledger(url, local_neon=bool(local.get("neon_schema")))
+    state.meter = dict(ledger=ledger, rates=(*rates,rates[0]), visitor=account or guest,
+                       google=bool(account), guest=guest,
                        network=digest(secret,"ip:"+ip) if ip else "", task=secrets.token_hex(16),
                        admin=admin, dirty=previous.get("dirty",False))
     if previous.get("notice"):
@@ -148,6 +211,8 @@ def sidebar():
             reset()
             st.session_state.pop("developer", None)
             st.rerun()
+    if not admin:
+        accounts.controls(user)
     now = time.time()
     cache = st.session_state.get("usage_cache")
     try:
@@ -167,18 +232,19 @@ def sidebar():
                     st.text(f"{purpose} · {n} 次 · 输入 {a} / 输出 {b}")
                 st.caption("含未结算预留，返回用量后结算。")
             return
-        left = max(0,TURN_LIMIT-data["turns"])
+        limit = task_limit(user)
+        left = max(0,limit-data["turns"])
         percent = max(0, PERSONAL_LIMIT - data["cost"]) * 100 // PERSONAL_LIMIT
         st.html(f"""
             <section class="rl-quota" aria-label="今日体验额度">
                 <b>今日体验额度</b>
-                <label>剩余对话 <span>{left} / {TURN_LIMIT}</span>
-                    <meter max="{TURN_LIMIT}" value="{left}"></meter>
+                <label>剩余任务 <span>{left} / {limit}</span>
+                    <meter max="{limit}" value="{left}"></meter>
                 </label>
-                <label>剩余 Token <span>{percent}%</span>
+                <label>剩余费用预算 <span>{percent}%</span>
                     <meter max="100" value="{percent}"></meter>
                 </label>
-                <small>每日 00:00 恢复 · 北京时间</small>
+                <small>一次任务可含多次调用 · 北京时间 00:00 重置</small>
             </section>
         """)
         if not user["ledger"].url:

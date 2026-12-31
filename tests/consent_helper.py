@@ -28,5 +28,11 @@ def fresh_app(case, timeout=45):
 
 def agreed_app(case, timeout):
     app = fresh_app(case, timeout).run()
-    app.checkbox(key="terms_check").check().run()
+    return agree(app)
+
+
+def agree(app):
+    for key in ("terms_check","privacy_check","data_check"):
+        app.checkbox(key=key).check()
+    app.run()
     return app.button(key="terms_accept").click().run()

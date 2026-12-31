@@ -58,11 +58,13 @@ def start(open_browser=True):
         print("RiskLens 已在运行："+url)
     else:
         port=None
-        for candidate in range(8501,8511):
+        fixed = (ROOT/".streamlit"/"secrets.toml").is_file() and "[auth]" in (ROOT/".streamlit"/"secrets.toml").read_text("utf-8")
+        for candidate in range(8501,8502 if fixed else 8511):
             try:
                 with socket.socket() as probe:probe.bind(("127.0.0.1",candidate))
                 port=candidate;break
             except OSError:continue
+        if port is None and fixed:raise RuntimeError("Google 回调使用 8501，请先释放该端口。")
         if port is None:raise RuntimeError("8501—8510端口均不可用，请检查本机端口。")
         STATE.parent.mkdir(exist_ok=True)
         command=[str(PYTHON),"-X","utf8","-m","streamlit","run",str(APP),

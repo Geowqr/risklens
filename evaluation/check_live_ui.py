@@ -33,7 +33,7 @@ def verify(base):
            {"widget_state":{"knowledge_question":"DPD缺失能填0吗？"}}, {"trigger":{"key":"search_definition"}},
            {"widget_state":{"knowledge_question":"五页看板设计思路"}}, {"trigger":{"key":"search_definition"}},
            {"page":"artifacts"}]
-    steps[:1] = [{}, {"widget_state":{"terms_check":True}}, {"trigger":{"key":"terms_accept"}}]
+    steps[:1] = [{}, {"widget_state":{"terms_check":True,"privacy_check":True,"data_check":True}}, {"trigger":{"key":"terms_accept"}}]
     for index,step in enumerate(steps, start=-2):
         payload={**({"session_id":sid} if sid else {}),**step}
         request=urllib.request.Request(base+"_stcore/agent/interact",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
