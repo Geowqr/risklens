@@ -69,21 +69,6 @@ def start_lookup(*, grant=False):
                                                  state.get("login_return")), grant)
 
 
-@st.fragment(run_every=0.15)
-def _watch_lookup():
-    job = st.session_state.get("visitor_job")
-    if job and job[1].done():
-        st.rerun()
-
-
-def lookup_pending():
-    job = st.session_state.get("visitor_job")
-    if job and not job[1].done():
-        _watch_lookup()
-        return True
-    return False
-
-
 def _record(decision=None):
     user = st.session_state.meter
     state = st.session_state
@@ -203,13 +188,29 @@ def review_terms():
             st.rerun()
 
 
-def require_consent(*, preview=False):
+def require_consent():
     if st.session_state.get("terms_declined"):
         st.info("您尚未同意当前协议，工作台已关闭。您可以关闭此页面或重新查看条款。")
         if st.button("重新查看协议"):
             st.session_state.pop("terms_declined")
             st.rerun()
         st.stop()
+    job = st.session_state.get("visitor_job")
+    if job and not job[1].done():
+        from concurrent.futures import wait
+        with st.spinner("正在核验登录与协议状态…"):
+            wait([job[1]], timeout=12)
+        if not job[1].done():
+            state = st.session_state
+            if (not state.meter.get("google") and not job[2] and not state.get("consent_check")
+                    and state.workspace is None and not state.chat_display
+                    and not state.get("task_skill") and not state.get("queued_prompt")):
+                from .ui import workspace_page
+                workspace_page(pending=True)
+            st.warning("核验时间较长，请稍后重试。")
+            if st.button("重新核验"):
+                st.rerun()
+            st.stop()
     try:
         accepted = _record()
     except QuotaError:
@@ -223,8 +224,6 @@ def require_consent(*, preview=False):
     if not accepted:
         _welcome()
         st.stop()
-    if preview:
-        st.rerun()
 
 
 @st.fragment

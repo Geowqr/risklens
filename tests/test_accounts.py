@@ -162,6 +162,21 @@ class AccountTests(unittest.TestCase):
                 self.assertTrue(app.button(key="memory_disable"))
                 bridge.assert_called_once()
 
+    def test_pending_consent_keeps_single_job(self):
+        from concurrent.futures import Future
+        app = fresh_app(self).run()
+        job = Future()
+        with patch("risklens.consent._workers.submit", return_value=job) as submit, patch("concurrent.futures.wait"):
+            agree(app)
+            self.assertFalse(app.exception)
+            self.assertTrue(app.warning)
+            self.assertFalse(app.sidebar.button)
+            job.set_result((False, {}))
+            app.button[0].click().run()
+            self.assertFalse(app.exception)
+            self.assertTrue(app.button(key="terms_accept"))
+            submit.assert_called_once()
+
     def test_login_gate(self):
         with patch("risklens.accounts.enabled",return_value=True), patch("risklens.accounts.config",return_value=(
             {"redirect_uri":"http://localhost:8501/oauth2callback"}, {"identity_key":"test"})):
