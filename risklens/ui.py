@@ -33,6 +33,9 @@ def current():
 def reset():
     from .skill_view import clear_tasks
     clear_tasks()
+    st.session_state.pop("semantic_offer", None)
+    st.session_state.pop("memory_session", None)
+    st.session_state.pop("memory_offer", None)
     st.session_state.workspace=None;st.session_state.chat_display=[]
     st.session_state.loaded_upload="";st.session_state.file_name=""
     st.session_state.upload_revision+=1;st.session_state.draft_revision+=1
@@ -410,11 +413,72 @@ def analysis_card(ws, owner, actions, update):
                 message("assistant","已返回字段确认，旧批准与看板已失效。")
                 st.rerun()
 
+def semantic_offer(pending):
+    from .semantic_memory import save
+    user = st.session_state.get("meter") or {}
+    offer = st.session_state.get("semantic_offer")
+    if pending or not offer or not user.get("google") or user["visitor"] != offer[0]:
+        return
+    st.write(offer[1])
+    st.caption("确认后保存文字和向量，回答相关问题时可能提供给模型。请勿保存个人信息或业务数据。")
+    with st.container(horizontal=True):
+        yes = st.button("确认记忆", key="note_yes")
+        no = st.button("暂不保存", key="note_no")
+    if yes or no:
+        if yes:
+            try:
+                save(user, offer[1])
+            except Exception:
+                st.warning("未能保存，请检查记忆授权、20 条上限和语义服务。")
+                return
+            message("assistant", "已保存这条分析习惯，可在记忆管理中删除。", memory_command=True)
+        else:
+            message("assistant", "未保存这条分析习惯。", memory_command=True)
+        st.session_state.pop("semantic_offer", None)
+        st.rerun()
+
+
+def memory_offer(pending):
+    from .memory import suggest
+    from .usage import QuotaError
+    offer = st.session_state.get("memory_offer")
+    user = st.session_state.get("meter") or {}
+    if not offer or not user.get("google") or offer[0] != user["visitor"] or pending:
+        return
+    _, value, session = offer
+    st.caption(f"你在 3 个不同对话中都提到了「{value}」。要保存为分析偏好吗？")
+    with st.container(horizontal=True, gap="small"):
+        accept = st.button("记住此偏好", key="memory_accept")
+        decline = st.button("暂不需要", key="memory_decline")
+    if accept or decline:
+        try:
+            valid = suggest(user, value, session, decision=accept)
+        except QuotaError:
+            st.warning("暂时无法核验记忆授权，未保存偏好。")
+            return
+        st.session_state.pop("memory_offer", None)
+        if valid and accept:
+            message("assistant", f"已记住「{value}」。可在侧栏「记忆管理」调整。", memory_command=True)
+        elif not valid:
+            st.toast("建议已失效，未修改偏好。")
+        st.rerun()
+
+
 def handle_prompt(text, selected_sources=None, *, correction=False, answering=False, review_status=None, progress=None):
     from .advisor import advise_fields
     from .memory import command, recall
     if not correction and not answering:
-        result = command(text, st.session_state.get("meter"))
+        st.session_state.pop("memory_offer", None)
+        from .semantic_memory import candidate
+        st.session_state.pop("semantic_offer", None)
+        user = st.session_state.get("meter") or {}
+        result = command(text, user)
+        if result and result.startswith("未修改记忆") and (note := candidate(text)):
+            if user["ledger"].url:
+                st.session_state.semantic_offer = (user["visitor"], note)
+                result = "要把这条分析习惯保存为语义记忆吗？"
+            else:
+                result = "当前未连接语义记忆数据库，仍可保存固定偏好。"
         if result is not None:
             message("assistant", result, memory_command=True)
             return
@@ -447,6 +511,17 @@ def handle_prompt(text, selected_sources=None, *, correction=False, answering=Fa
     if not answering and unrelated(text, ws.raw.columns if ws is not None else (), previous):
         message("assistant", REFUSAL)
         return
+    if not answering and not correction:
+        from .memory import habit, suggest
+        from .usage import QuotaError
+        user = st.session_state.get("meter") or {}
+        if user.get("google") and (value := habit(text)):
+            session = st.session_state.setdefault("memory_session", secrets.token_hex(16))
+            try:
+                if suggest(user, value, session):
+                    st.session_state.memory_offer = (user["visitor"], value, session)
+            except QuotaError:
+                pass  # Optional suggestions must never block analysis.
     new_task(answering)
     if ws and stage in ("DATA_APPROVED","DASHBOARD_READY") and st.session_state.get("task_skill") == "chart":
         from .chart_view import respond
@@ -489,7 +564,7 @@ def handle_prompt(text, selected_sources=None, *, correction=False, answering=Fa
             preview = bool(ws and focus == "report" and
                            st.session_state.get("skill_result") == ("report", ws.artifact_id))
             agent_reply, workflow = converse(
-                ws, owner, text, history=history, preferences=recall(st.session_state.get("meter")),
+                ws, owner, text, history=history, preferences=recall(st.session_state.get("meter"), text),
                 draft=st.session_state.get("field_draft"),
                 selected=selected_sources, report=report, card=card, focus=focus, report_preview=preview,
                 config=active_config(st.session_state, ws), entry="correction" if correction else "main",
@@ -863,6 +938,8 @@ def workspace_page(*, pending=False):
     with st.container(horizontal_alignment="center"):
         with st.container(width="stretch", key="conversation_feed", gap="xxsmall"):
             render_history()
+            semantic_offer(pending)
+            memory_offer(pending)
             from .skill_view import task_panel
             running_task = task_panel(ws, owner, dock)
             if ws is not None and not (running_task and ws.stage in ("DATA_APPROVED", "DASHBOARD_READY")):
@@ -952,7 +1029,7 @@ def knowledge_panel():
                     history = st.session_state.setdefault("knowledge_turns", [])
                     from .memory import recall
                     result, _ = converse(None, owner, question, history=history, entry="knowledge",
-                                         preferences=recall(st.session_state.get("meter")))
+                                         preferences=recall(st.session_state.get("meter"), question))
                     history.extend([{"role":"user","content":question},{"role":"assistant","content":result["text"]}])
                     del history[:-12]
                     st.session_state.knowledge_answer = result

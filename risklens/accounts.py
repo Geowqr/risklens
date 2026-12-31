@@ -180,13 +180,42 @@ def preferences():
     try:
         active = memory_permission(user)
         st.write("偏好记忆已开启" if active else "偏好记忆未开启")
-        st.caption("开启后，仅保存你用「记住」主动指定的固定偏好。偏好可跨设备使用，"
+        st.caption("开启后，可保存固定偏好和你确认的分析习惯。偏好可跨设备使用，"
                    "回答时可能发送给模型，最晚随本次协议到期失效。关闭后删除已保存偏好。")
         if active:
-            from .memory import command
-            st.write(command("查看记忆", user))
+            from .memory import OPTIONS, SINGLE, settings, suggestions, update_settings
+            selected, active_suggestions = settings(user)
+            with st.form("memory_preferences", border=False):
+                choices = {}
+                for key, options in OPTIONS.items():
+                    single = key in SINGLE
+                    default = next(iter(selected[key]), None) if single else selected[key]
+                    choices[key] = st.pills(key, options, default=default,
+                                            selection_mode="single" if single else "multi")
+                if st.form_submit_button("保存偏好"):
+                    update_settings(user, selected, choices)
+                    st.session_state.pop("memory_offer", None)
+                    st.rerun()
+            from .semantic_memory import notes, forget
+            saved = notes(user)
+            st.markdown(f"**语义记忆 · {len(saved)}/20**")
+            st.caption("主对话示例「记住，我分析逾期时习惯先排查客群结构变化」。确认后保存，相关时参考。")
+            for key, note in saved.items():
+                with st.container(horizontal=True, vertical_alignment="center"):
+                    st.write(note)
+                    if st.button("删除", key="drop_" + key, help="删除这条语义记忆"):
+                        forget(user, key)
+                        st.rerun()
+            st.caption("主动建议默认关闭。开启后仅统计渠道、产品、月度环比请求，每项最多保留 3 个随机对话标识。"
+                       "在 3 个不同对话中提出相同需求后询问，确认才保存为偏好。关闭建议会删除统计。")
+            if st.button("关闭主动建议并删除统计" if active_suggestions else "开启主动建议", key="memory_suggest"):
+                suggestions(user, not active_suggestions)
+                st.session_state.pop("memory_offer", None)
+                st.rerun()
             if st.button("关闭并删除偏好", key="memory_disable"):
+                st.session_state.pop("semantic_offer", None)
                 memory_permission(user, False)
+                st.session_state.pop("memory_offer", None)
                 st.rerun()
         else:
             ok = st.checkbox("我同意保存并使用账号偏好", key="memory_check")
@@ -195,7 +224,7 @@ def preferences():
                 st.rerun()
     except QuotaError:
         st.warning("暂时无法管理偏好，请重新核验授权或稍后重试。")
-    st.caption("历史对话存档和自动记忆建议尚未开放。")
+    st.caption("普通账号不保存历史对话。")
 
 
 def controls(user):
