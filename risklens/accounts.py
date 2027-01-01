@@ -168,7 +168,7 @@ def login_controls(*, welcome, terms_ok):
 
 @st.dialog("升级至 Google 账号")
 def upgrade():
-    st.write("每天 30 次任务，扣除本浏览器今天已用的游客任务。不会迁移访客对话和文件。")
+    st.write("默认每天 30 次任务，实际以侧栏为准，扣除本浏览器今天已用的游客任务。不会迁移访客对话和文件。")
     login_controls(welcome=False, terms_ok=True)
 
 
@@ -237,6 +237,6 @@ def controls(user):
             if st.button("退出登录", key="google_logout"):
                 logout()
     elif enabled():
-        if st.button("Google 登录 · 每日 30 次", key="upgrade_google", width="stretch"):
+        if st.button("Google 登录 · 默认每日 30 次", key="upgrade_google", width="stretch"):
             upgrade()
 

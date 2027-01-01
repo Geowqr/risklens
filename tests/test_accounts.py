@@ -82,7 +82,7 @@ class AccountTests(unittest.TestCase):
             for key in ("google_check", "data_check", "privacy_check", "terms_check"):
                 self.assertFalse(app.checkbox(key=key).value)
             copy = " ".join(m.value for m in app.markdown)
-            for title in ("每天 :violet[30 次]任务", "偏好最长保留 :violet[30 天]", "记忆可:violet[自主开启]"):
+            for title in ("默认每天 :violet[30 次]任务", "偏好最长保留 :violet[30 天]", "记忆可:violet[自主开启]"):
                 self.assertIn(title, copy)
             from itertools import product
             keys = ("data_check", "privacy_check", "terms_check", "google_check")

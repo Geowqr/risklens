@@ -81,7 +81,7 @@ def check_answer(text, traces, docs):
 
 def converse(ws, owner, question, *, history=(), draft=None, selected=(), report=None, focus=None,
              entry="main", panel=None, requester=None, config=None, card=None, filter_draft=None,
-             report_preview=False, preferences=None, review_status=None, review_send=None, progress=None):
+             report_preview=False, routing_rules=None, preferences=None, review_status=None, review_send=None, progress=None):
     from provider import request
     # Injected clients (offline benchmark and tests) own their own review policy.
     live = requester is None
@@ -169,7 +169,8 @@ def converse(ws, owner, question, *, history=(), draft=None, selected=(), report
         "filter":"当前是筛选对话。pending_filter 为尚未应用的实际草稿。任何补充、修改及重置必须本轮调用 prepare_workflow(task=filter)，口头答复不会更新。多个阶段默认并集。用户可以随时改聊其他话题。",
         "correction":"当前是提交选中字段纠错入口。只有明确的纠错说明才能提出修正。"
     }
-    messages = [{"role": "system", "content": PROMPT + hints.get(entry,"") + (PREVIEW_HINT if editing else "")}]
+    from .evolution import hint
+    messages = [{"role": "system", "content": PROMPT + hint(question,routing_rules or {}) + hints.get(entry,"") + (PREVIEW_HINT if editing else "")}]
     if entry == "main" and focus in ("report", "card"):
         from .skill_loader import instructions
         messages[0]["content"] += instructions(focus)

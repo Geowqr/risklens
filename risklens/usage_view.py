@@ -136,18 +136,32 @@ def begin():
         state.login_return = (token, issued) if token and token != "blocked" else None
     ip = str(st.context.ip_address or "")
     previous = state.get("meter",{})
-    password = setting("ADMIN_PASSWORD")
-    admin = len(password)>=16 and hmac.compare_digest(state.get("developer",""),digest(secret,"admin:"+password))
+    expiry = st.user.get("exp") if account else None
+    verified = bool(account and st.user.get("email_verified") is True
+                    and isinstance(expiry,(int,float)) and expiry>time.time())
+    owner = setting("RISKLENS_OWNER_EMAIL").casefold()
+    owner_email = bool(verified and owner and str(st.user.get("email","")).casefold()==owner)
+    state.pop("developer",None)
     model = setting("MODEL_NAME").lower()
     base = (2,8) if "flash" in model else (9,27)
     rates = tuple(int(setting(key)) if setting(key).isdigit() and 0<int(setting(key))<=100000 else value
                   for key,value in zip(("PRICE_INPUT_CNY_M","PRICE_OUTPUT_CNY_M"),base))
     guest = digest(secret,"id:"+uid)
     ledger = Ledger(url, local_neon=bool(local.get("neon_schema")))
+    if verified and not owner and url and not ledger.local_neon:
+        from . import console
+        email=str(st.user.get("email","")).strip().casefold()
+        try:
+            with ledger.transaction() as sql:
+                console.schema(sql)
+                expected=console.read(sql,"owner_digest","")
+            owner_email=bool(email and hmac.compare_digest(console.code(email),expected))
+        except QuotaError:
+            owner_email=False
     state.meter = dict(ledger=ledger, rates=(*rates,rates[0]), visitor=account or guest,
-                       google=bool(account), guest=guest,
+                       google=bool(account), guest=guest, issued=st.user.get("iat") if account else None,
                        network=digest(secret,"ip:"+ip) if ip else "", task=secrets.token_hex(16),
-                       admin=admin, dirty=previous.get("dirty",False))
+                       admin=False, verified=verified, owner_email=owner_email, rsi_expiry=expiry, dirty=previous.get("dirty",False))
     if previous.get("notice"):
         state.usage_notice = previous["notice"]
     return True
@@ -158,37 +172,14 @@ def new_task(followup=False):
         st.session_state.meter.update(task=secrets.token_hex(16),followup=followup)
 
 
-def authenticate():
-    now=time.monotonic()
-    attempts=[t for t in st.session_state.get("dev_attempts",[]) if now-t<300]
-    if len(attempts)>=5:
-        st.session_state.usage_notice="验证次数过多，请五分钟后重试。"
-        return
-    password = setting("ADMIN_PASSWORD")
-    secret = setting("VISITOR_SECRET") or setting("MODEL_API_KEY") or "local-demo"
-    value = st.session_state.pop("admin_input","")
-    if len(password)>=16 and hmac.compare_digest(value.encode(),password.encode()):
-        st.session_state.developer = digest(secret,"admin:"+password)
-        st.session_state.dev_attempts=[]
-    else:
-        st.session_state.dev_attempts=attempts+[now]
-        st.session_state.usage_notice = "开发者验证未通过。"
-
-
 def private_archive(user):
     if not user.get("admin"):
         return
     ledger = user["ledger"]
     with st.popover("我的对话"):
-        st.caption("只保存开发者模式下的主对话文字，不含上传文件。再次保存会更新同一对话。")
-        if not ledger.url:
-            st.caption("当前使用本机 SQLite，实例重建后存档可能丢失。")
-        messages = st.session_state.get("chat_display", [])
-        save = st.button("保存当前对话", disabled=not any(m.get("developer_only") for m in messages))
+        st.caption("仅查看旧版开发者手动保存的文字，普通对话不自动归档。")
         try:
-            entries = ledger.developer_chats(user, messages if save else ())
-            if save:
-                st.success("对话已保存")
+            entries = ledger.developer_chats(user)
             if entries:
                 labels = {key: datetime.fromtimestamp(ts, CST).strftime("%Y-%m-%d %H:%M:%S") + " · " + key[:6]
                           for key, ts in entries}
@@ -202,17 +193,8 @@ def private_archive(user):
 
 def sidebar():
     user = st.session_state.meter
-    admin = user["admin"]
-    if admin:
-        st.caption("开发者模式 · 对话和 Token 不限")
-        private_archive(user)
-        if st.button("退出开发者模式"):
-            from .ui import reset
-            reset()
-            st.session_state.pop("developer", None)
-            st.rerun()
-    if not admin:
-        accounts.controls(user)
+    admin = False
+    accounts.controls(user)
     now = time.time()
     cache = st.session_state.get("usage_cache")
     try:
@@ -222,16 +204,10 @@ def sidebar():
             user["dirty"] = False
         else:
             data = cache[2]
-        if admin:
-            total = data["all"]
-            st.caption(f"全站 {total['visitors']} 人 · {total['turns']} 轮 · {total['calls']} 次调用")
-            st.caption(f"{total['tokens']:,} Token")
-            with st.popover("用量明细"):
-                st.caption("Neon PostgreSQL" if user["ledger"].url else "临时 SQLite · 重启可能重置")
-                for purpose,n,a,b,c in data["details"]:
-                    st.text(f"{purpose} · {n} 次 · 输入 {a} / 输出 {b}")
-                st.caption("含未结算预留，返回用量后结算。")
-            return
+        user.update(limits=data["limits"],active=data["active"],invited=data.get("invited",False))
+        cap = data["limits"]["google_api" if user.get("google") else "guest_api"]
+        if cap:
+            st.caption(f"今日剩余 API 调用 {max(0,cap-data['calls'])} / {cap}")
         limit = task_limit(user)
         left = max(0,limit-data["turns"])
         percent = max(0, PERSONAL_LIMIT - data["cost"]) * 100 // PERSONAL_LIMIT
@@ -254,10 +230,25 @@ def sidebar():
 
 
 def developer_access():
-    if st.session_state.meter["admin"] or len(setting("ADMIN_PASSWORD")) < 16:
-        return
-    with st.popover("", icon=":material/lock:", help="开发者登录", type="tertiary", key="developer_lock"):
-        with st.form("developer_mode", clear_on_submit=True):
-            st.text_input("开发者密码", type="password", key="admin_input", max_chars=256)
-            st.form_submit_button("验证", on_click=authenticate)
-
+    from .console import code
+    state = st.session_state
+    user = state.meter
+    with st.popover("", icon=":material/lock:", help="开发者工作台", type="tertiary", key="developer_lock"):
+        if not user["verified"]:
+            st.caption("请退出后重新登录 Google，核验邮箱和身份有效期。" if user["google"] else "仅限已验证并获授权的 Google 账号。")
+            return
+        st.caption("开发者工作台 · 仅限授权账号")
+        if user["owner_email"] or user.get("invited"):
+            enter = st.button("进入开发者工作台", key="open_console")
+        else:
+            enter = False
+            st.caption("当前账号没有权限。获授权后重新核验。")
+            if st.button("重新核验权限",key="refresh_console"):
+                state.pop("usage_cache",None)
+                st.rerun()
+        if enter:
+            state.console_account = user["visitor"]
+            st.rerun()
+        if not user["owner_email"] and not user.get("invited"):
+            st.caption("需要授权时，将下方账号标识交给所有者。")
+            st.code(code(user["visitor"]),language=None)

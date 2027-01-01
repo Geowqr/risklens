@@ -20,13 +20,13 @@ TERMS = """
 
 **3　身份、额度与保存期限**
 
-游客每天 10 次任务，Google 账号每天 30 次。按北京时间每日零点重置。一次任务可含多次模型调用，本地操作不扣模型任务额度。个人及全站费用上限和请求频率限制仍然生效。登录会结束当前会话，当日游客任务计入账号额度，不迁移访客对话或上传文件。
+默认游客每天 10 次任务，Google 账号每天 30 次。实际任务和 API 限额以侧栏为准。按北京时间每日零点重置。一次任务可含多次模型调用，本地操作不扣模型任务额度。个人及全站费用上限和请求频率限制仍然生效。登录会结束当前会话，当日游客任务计入账号额度，不迁移访客对话或上传文件。
 
 我们使用 30 天的签名 Cookie 识别浏览器。选择登录时，Google 验证账号，Streamlit 使用身份 Cookie 维持登录，最长 30 天。RiskLens 只请求身份标识和邮箱，数据库仅使用带密钥的账号标识摘要，邮箱仅用于界面显示。请在共用设备上退出并关闭所有标签页。
 
 数据库保存协议版本、确认及到期时间，30 天后需重新确认。游客不保存个人偏好。Google 用户可在登录时选择开启偏好记忆，也可在「记忆管理」随时开启或关闭，关闭时删除偏好；到期后停止读取并在协议核验时清理。普通用户不保存历史对话。语义记忆仅保存你确认的分析习惯及其向量，最多 20 条，可单条删除，随偏好授权失效。相关内容可能发给模型，请勿保存个人信息或真实业务数据。「主动建议」需单独开启，仅按固定分析习惯记录每项最多 3 个随机对话标识，不存问句，确认后才写入偏好。关闭建议删除统计，关闭记忆或授权到期时一并清理。登录无需开启记忆。登录时，当前标签页临时保存一次性凭据，数据库记录凭据和访客标识的摘要、协议版本、选择及时间。凭据 10 分钟内有效，使用后失效，过期记录在后续核验时清理。
 
-为计算额度、控制成本和防止滥用，应用记录访客与 IP 地址的摘要、请求时间、任务标识、调用用途、次数、Token 和费用等。用量表不保存原始 IP、对话正文或上传文件。应用在核验协议时清理已满 30 天的同意和用量记录。服务休眠期间可能延迟至恢复访问时清理。结束会话不代表第三方日志或已下载的副本同步删除。
+为计算额度、控制成本和防止滥用，应用记录访客与 IP 地址的摘要、请求时间、任务标识、调用用途、次数、Token 和费用等。用量表不保存原始 IP、对话正文或上传文件。另按匿名标识统计登录活跃、消息数量和质疑类别，不保存反馈原文。应用在核验协议时清理过期同意和满 30 天的用量明细，按日汇总与活动记录保留约 31 天。服务休眠期间可能延迟至恢复访问时清理。结束会话不代表第三方日志或已下载的副本同步删除。
 
 **4　AI 局限与风险承担**
 
@@ -44,16 +44,16 @@ TERMS = """
 """
 
 # Text edits invalidate the previous agreement. App version changes alone do not.
-VERSION = "2.0-" + hashlib.sha256(TERMS.encode()).hexdigest()[:16]
+VERSION = "2.1-" + hashlib.sha256(TERMS.encode()).hexdigest()[:16]
 
 
 _workers = ThreadPoolExecutor(max_workers=4, thread_name_prefix="visitor")
 
 
-def _lookup(ledger, visitor, decision, guest=None, handoff=None):
+def _lookup(ledger, visitor, decision, guest=None, handoff=None, issued=None):
     # No Streamlit objects or session state in worker threads.
     snapshot = {}
-    accepted = ledger.consent(visitor, VERSION, decision=decision, snapshot=snapshot, guest=guest, handoff=handoff)
+    accepted = ledger.consent(visitor, VERSION, decision=decision, snapshot=snapshot, guest=guest, handoff=handoff, issued=issued)
     return accepted, snapshot
 
 
@@ -66,7 +66,7 @@ def start_lookup(*, grant=False):
     if state.get("visitor_job", (None,))[0] != key:
         state.visitor_job = (key, _workers.submit(_lookup, user["ledger"], key[0], True if grant else None,
                                                  user["guest"] if user.get("google") else None,
-                                                 state.get("login_return")), grant)
+                                                 state.get("login_return"),user.get("issued")), grant)
 
 
 def _record(decision=None):
@@ -91,7 +91,7 @@ def _record(decision=None):
         finally:
             state.pop("visitor_job", None)
     else:
-        accepted, snapshot = _lookup(user["ledger"], visitor, decision, user.get("guest") if user.get("google") else None)
+        accepted, snapshot = _lookup(user["ledger"], visitor, decision, user.get("guest") if user.get("google") else None, issued=user.get("issued"))
     if not accepted and decision is None:
         state.new_visitor = True
     if accepted:
@@ -104,7 +104,7 @@ def _record(decision=None):
 
 
 def _terms():
-    st.caption("RiskLens · 协议版本 2.0 · 2026 年 12 月 31 日")
+    st.caption("RiskLens · 协议版本 2.1 · 2027 年 1 月 1 日")
     with st.container(height=205, border=True, key="terms_body"):
         st.markdown(TERMS)
 
@@ -135,7 +135,7 @@ def _google_panel(terms_ok):
                       vertical_alignment="distribute", gap="small"):
         st.subheader("Google 登录", anchor=False)
         for icon, title, detail in (
-            ("bolt", "每天 :violet[30 次]任务", "含当天已用的游客任务，北京时间零点重置。"),
+            ("bolt", "默认每天 :violet[30 次]任务", "含当天已用的游客任务，北京时间零点重置。"),
             ("history", "偏好最长保留 :violet[30 天]", "随本次协议到期失效，换设备也能沿用。"),
             ("tune", "记忆可:violet[自主开启]", "可记住回答详略、表达顺序和关注指标。"),
         ):
@@ -151,7 +151,7 @@ def _google_panel(terms_ok):
 def _welcome():
     if st.session_state.meter.get("google"):
         from .accounts import logout
-        st.subheader("Google 账号 · 每天 30 次任务", anchor=False)
+        st.subheader("Google 账号 · 默认每天 30 次任务", anchor=False)
         _agreement(True)
         if st.button("退出 Google 登录", key="welcome_logout"):
             logout()
@@ -159,7 +159,7 @@ def _welcome():
     left, right = st.columns([1.65, 1], gap="medium")
     with left, st.container(gap="small", key="guest_agreement"):
         st.subheader("基础协议 · 两种方式均需确认", anchor=False)
-        st.caption("游客每天 10 次任务，不保存历史对话和偏好。同一任务多次调用只计一次。")
+        st.caption("游客默认每天 10 次任务，不保存历史对话和偏好。同一任务多次调用只计一次。")
         terms_ok = _agreement(False)
     with right:
         _google_panel(terms_ok)

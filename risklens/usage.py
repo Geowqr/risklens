@@ -32,6 +32,8 @@ GOOGLE_LIMIT = 30
 
 
 def task_limit(user):
+    if user.get("limits"):
+        return user["limits"]["google" if user.get("google") else "guest"]
     return GOOGLE_LIMIT if user.get("google") else TURN_LIMIT
 
 
@@ -101,7 +103,7 @@ class Ledger:
         except Exception:
             raise QuotaError(UNAVAILABLE) from None
 
-    def consent(self, visitor, version, *, decision=None, snapshot=None, guest=None, handoff=None):
+    def consent(self, visitor, version, *, decision=None, snapshot=None, guest=None, handoff=None, issued=None):
         """Read, grant or revoke this visitor's agreement, independently of usage."""
         now = time.time()
         with self.transaction() as sql:
@@ -119,13 +121,25 @@ class Ledger:
             if handoff and guest and visitor.startswith("google:") and decision is None:
                 choice = consume_login(sql, guest, version, now, handoff)
             sql("""DELETE FROM risklens_accounts WHERE account IN
-                   (SELECT visitor FROM risklens_consent WHERE expires_at<=? OR version<>?)""", (now, version))
+                   (SELECT visitor FROM risklens_consent WHERE expires_at<=?)""", (now,))
             if decision is False:
                 sql("DELETE FROM risklens_accounts WHERE account=?", (visitor,))
             from .memory import cleanup
             cleanup(sql, now, visitor if decision is False else None)
             # Also run on reads so a quiet deployment catches up on its first visit.
             sql("DELETE FROM risklens_consent WHERE expires_at<=?", (now,))
+            from . import console
+            console.schema(sql)
+            sql("DELETE FROM rl_activity WHERE d<?", (day(max(0,now-30*86400)),))
+            # Preserve month-to-date sums without extending raw ledger retention.
+            sql("""INSERT INTO rl_expired
+                SELECT d,count(*),sum(input_tokens+output_tokens),
+                       sum(CASE WHEN status='reserved' THEN 1 ELSE 0 END)
+                FROM risklens_usage WHERE created<=? GROUP BY d
+                ON CONFLICT(d) DO UPDATE SET calls=rl_expired.calls+excluded.calls,
+                    tokens=rl_expired.tokens+excluded.tokens,pending=rl_expired.pending+excluded.pending""",
+                (now-RETENTION,))
+            sql("DELETE FROM rl_expired WHERE d<?",(day(max(0,now-31*86400)),))
             sql("DELETE FROM risklens_usage WHERE created<=?", (now-RETENTION,))
             if decision is False:
                 sql("DELETE FROM risklens_consent WHERE visitor=?", (visitor,))
@@ -153,8 +167,12 @@ class Ledger:
                 if choice:
                     sql("UPDATE risklens_accounts SET memory_version=?,memory_since=? WHERE account=?",
                         (version,now,visitor))
+            if visitor.startswith("google:"):
+                console.event(sql,visitor,"active",today=day(now))
+                if isinstance(issued,(float,int)) and 0<issued<=now+60 and day(issued)==day(now):
+                    console.event(sql,visitor,"login",today=day(now))
             if snapshot is not None:
-                snapshot.update(expiry=expiry, now=now, data=self.totals(sql, day(now), visitor))
+                snapshot.update(expiry=expiry, now=now, data=self.config(sql,self.totals(sql, day(now), visitor),visitor))
             return True
 
     @staticmethod
@@ -165,14 +183,27 @@ class Ledger:
                   (today,visitor) if visitor else (today,)).fetchone()
         result = dict(zip(("calls","turns","tokens","cost","visitors"),map(int,row)))
         if visitor and visitor.startswith("google:"):
+            result["calls"] += sql("""SELECT count(*) FROM risklens_usage u
+                JOIN risklens_guest_tasks g ON u.task=g.task AND u.d=g.d
+                WHERE g.d=? AND g.account=? AND u.visitor<>?""",(today,visitor,visitor)).fetchone()[0]
             result["turns"] += sql("SELECT count(*) FROM risklens_guest_tasks WHERE d=? AND account=?",
                                    (today,visitor)).fetchone()[0]
         return result
 
+    @staticmethod
+    def config(sql, data, visitor=""):
+        from . import console
+        console.schema(sql)
+        data["limits"] = console.read(sql,"limits",console.DEFAULT)
+        data["active"] = console.read(sql,"active",{})
+        if visitor.startswith("google:"):
+            data["invited"] = console.code(visitor) in console.read(sql,"delegates",[])
+        return data
+
     def read(self, visitor, admin=False):
         with self.transaction() as sql:
             today = day(time.time())
-            data = self.totals(sql,today,visitor)
+            data = self.config(sql,self.totals(sql,today,visitor),visitor)
             if admin:
                 data["all"] = self.totals(sql,today)
                 data["details"] = sql("""SELECT purpose,count(*),sum(input_tokens),sum(output_tokens),sum(micro_yuan)
@@ -204,7 +235,13 @@ class Ledger:
         today = day(now)
         visitor, task, network = user["visitor"],user["task"],user["network"]
         with self.transaction() as sql:
+            from . import console
             mine = self.totals(sql,today,visitor)
+            sql("CREATE TABLE IF NOT EXISTS rl_controls(k TEXT PRIMARY KEY, v TEXT NOT NULL)")
+            user["limits"] = console.read(sql,"limits",console.DEFAULT)
+            cap = user["limits"]["google_api" if user.get("google") else "guest_api"]
+            if cap and mine["calls"] >= cap:
+                raise QuotaError("今日 API 调用次数已用完。"+LIMIT)
             total = self.totals(sql,today)
             n = sql("SELECT count(*) FROM risklens_usage WHERE d=? AND visitor=? AND task=?",
                     (today,visitor,task)).fetchone()[0]

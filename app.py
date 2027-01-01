@@ -28,6 +28,10 @@ if not begin():
     st.stop()
 start_lookup()
 require_consent()
+if st.session_state.get("console_account"):
+    from risklens.console_view import render
+    render(st.session_state.meter)
+    st.stop()
 
 @st.dialog("开始新对话")
 def new_conversation():

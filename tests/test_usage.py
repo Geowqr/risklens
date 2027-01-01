@@ -134,17 +134,9 @@ class UsageTests(unittest.TestCase):
                 next(b for b in app.button if b.label==label).click().run()
                 self.assertFalse(app.exception)
             self.assertFalse(any(b.label=="保存当前对话" for b in app.button))
-            app.text_input(key="admin_input").input(password)
-            click("验证")
-            self.assertTrue(app.session_state.meter["admin"])
-            app.session_state.chat_display=[dict(id="a",role="user",text="private",developer_only=True)]
-            app.run()
-            click("保存当前对话")
-            self.assertTrue(app.success)
-            click("退出开发者模式")
+            self.assertFalse(any(t.key=="admin_input" for t in app.text_input))
+            self.assertFalse(any(b.key=="open_console" for b in app.button))
             self.assertFalse(app.session_state.meter["admin"])
-            self.assertFalse(app.session_state.chat_display)
-            self.assertFalse(any(b.label=="保存当前对话" for b in app.button))
 
     def test_private_archive(self):
         admin=dict(self.user,admin=True)

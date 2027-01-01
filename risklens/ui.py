@@ -69,7 +69,10 @@ def message(role,text,**extra):
         text = UNREADABLE_REPLY
     if not extra.get("memory_command") and st.session_state.get("meter", {}).get("admin"):
         extra["developer_only"] = True
-    st.session_state.chat_display.append({"id":secrets.token_hex(8),"role":role,"text":text,**extra})
+    item = {"id":secrets.token_hex(8),"role":role,"text":text,**extra}
+    st.session_state.chat_display.append(item)
+    from .console import message as record
+    record(st.session_state.get("meter"), item, st.session_state.chat_display[0]["id"])
 
 def display_frame(frame):
     from collections import Counter
@@ -205,8 +208,13 @@ def render_history():
         avatar = ":material/person:" if role == "user" else str(ASSETS / "risklens-mark.svg")
         with st.container(key=f"chat_row_{role}_{i}", gap="xxsmall"):
             with st.chat_message(role, avatar=avatar):
-                if role == "user":
+                if item.get("local_extension"):
                     st.text(item["text"])
+                elif role == "user":
+                    st.text(item["text"])
+                    if st.session_state.get("meter",{}).get("owner_email"):
+                        from .rsi_view import mark
+                        mark(item)
                 else:
                     st.markdown(UNREADABLE_REPLY if unreadable(item["text"]) else item["text"])
                     if item.get("plan_rows"):
@@ -485,6 +493,13 @@ def handle_prompt(text, selected_sources=None, *, correction=False, answering=Fa
     from .advisor import advise_fields
     from .memory import command, recall
     if not correction and not answering:
+        if text.startswith(("/skill ","/workflow ","/skills")):
+            from .research import invoke
+            output = invoke(text)
+            if output is not None:
+                message("user",text,local_extension=True)
+                message("assistant",output,local_extension=True)
+                return
         st.session_state.pop("memory_offer", None)
         st.session_state.pop("semantic_offer", None)
         result = command(text, st.session_state.get("meter"), on_candidate=prepare_memory_offer)
@@ -573,7 +588,7 @@ def handle_prompt(text, selected_sources=None, *, correction=False, answering=Fa
             preview = bool(ws and focus == "report" and
                            st.session_state.get("skill_result") == ("report", ws.artifact_id))
             agent_reply, workflow = converse(
-                ws, owner, text, history=history, preferences=recall(st.session_state.get("meter"), text),
+                ws, owner, text, history=history, routing_rules=st.session_state.get("meter",{}).get("active"), preferences=recall(st.session_state.get("meter"), text),
                 draft=st.session_state.get("field_draft"),
                 selected=selected_sources, report=report, card=card, focus=focus, report_preview=preview,
                 config=active_config(st.session_state, ws), entry="correction" if correction else "main",
