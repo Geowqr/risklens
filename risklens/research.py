@@ -252,7 +252,10 @@ def repair(j,send):
     inputs.update(goal=j["request"],original=j["original"],contract=contract)
     src.safe_text(src.dump(inputs))
     update(j)
-    if not policy:
+    if j.get("explore"):
+        rows=j["public"]
+        inputs["evidence"]="仅修复已复现的逻辑错误，遵循原始返回类型；禁止按样本值特判。"
+    elif not policy:
         single=all(len(a)==1 for a,b in j["public"])
         view=lambda a:a[0] if single else a
         examples=[dict(input=view(a),expected=b) for a,b in j["public"]]
@@ -355,7 +358,10 @@ def repair(j,send):
                 j["comparison"]=dict(old=a,new=b)
                 passed=sum(b)<sum(a) and all(x<=y for x,y in zip(b,a))
             else:
-                passed=not evaluate(prefix+code,name,j["hidden"])
+                heldout=evaluate(prefix+code,name,j["hidden"])
+                passed=not heldout
+                if j.get("explore"):
+                    j["holdout"]=dict(count=len(j["hidden"]),failures=heldout)
             if passed:
                 if kind=="patch":
                     _,new,j["diff"]=src.replace(j["ref"],j["base"],code)

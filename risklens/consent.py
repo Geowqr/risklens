@@ -104,7 +104,8 @@ def _record(decision=None):
 
 
 def _terms():
-    st.caption("RiskLens · 协议版本 2.1 · 2027 年 1 月 1 日")
+    from . import __version__
+    st.caption(f"RiskLens v{__version__} · 协议版本 2.1 · 2027 年 1 月 1 日")
     with st.container(height=205, border=True, key="terms_body"):
         st.markdown(TERMS)
 

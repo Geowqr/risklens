@@ -5,12 +5,12 @@ import streamlit as st
 from . import cloud_control as ctl
 from .usage import CST
 
-LABELS=dict(checks="每日巡检时段",tasks="每日任务上限",cents="每日模型预算（分）",
+LABELS=dict(width="每轮探索函数数",checks="每日巡检时段",tasks="每日任务上限",cents="每日模型预算（分）",
     iterations="每项迭代轮数",requests="每项模型请求数",keep="明细保留天数",cooldown="同目标冷却天数",
     warn="存储预警 %",compact="精简记录 %",stop="暂停研发 %",slow="降频 CU·h",halt="停机 CU·h",
     cu="本月已用 CU·h（手填）",transfer="本月出站 MB（手填）")
-FLAGS=dict(enabled="允许云端研发",feedback="反馈预警优先",discover="无反馈主动巡检",
-           skills="技能及工作流",policy="策略回放")
+FLAGS=dict(enabled="允许云端研发",blind="自主探索未知问题",feedback="反馈预警优先",discover="无反馈主动巡检",
+           skills="技能及工作流",policy="策略回放",adapt="允许采用回放通过的选题权重")
 
 
 def render(user):
@@ -31,6 +31,7 @@ def render(user):
             st.warning("已触及资源阈值，请核对 Neon 控制台。")
     with st.expander("调度设置与资源保护",expanded=not runs):
         st.caption("存储按当前分支数据库大小 / 1 GB 估算。CU 取活跃时段估算和手填值的较大值。出站量仅手填，4000 MB 降频、4500 MB 暂停。两项手填值按月重置，无法代替 Neon 账单。")
+        st.caption("每日最多两次自主探索，至少需开放 3 次模型请求。没有足够证据时保留争议，不生成补丁。关闭策略回放可恢复默认排序。")
         with st.form(f"cloud-{rev}-{month}"):
             cols=st.columns(2)
             for i,(k,label) in enumerate(FLAGS.items()):
@@ -60,9 +61,23 @@ def render(user):
     r=rows[key]
     st.caption(r[7] or r[2])
     st.caption(f"本次费用含预留 ¥{r[4]/1e6:.5f} · {r[8].get('error','')}")
+    if r[8].get("mode")=="blind":
+        st.caption("源码自主探索 · 本次不使用任务清单。盲审与开发使用同一模型的独立请求。")
     if r[3]:
         item=ctl.review(user,key,"查看")
         if item:
+            if trace:=item.get("explore"):
+                st.write(f"索引 {trace['indexed']} 个函数，识别 {trace['edges']} 条调用关系，{trace['eligible']} 个可探索目标。")
+                with st.expander("查看选题依据、假设与反例",expanded=True):
+                    st.dataframe([{k:x[k] for k in ("ref","score","edits","test_calls")} for x in trace["shortlist"]],hide_index=True)
+                    st.caption("score 为探索优先级，edits 为近期模块变更次数，test_calls 为测试中的同名调用次数，不能代替覆盖率。")
+                    st.json(trace["experiments"])
+                    st.caption("选题策略 · "+trace["learning"]["state"])
+                    st.json(trace["learning"])
+                    if item.get("holdout"):
+                        st.json(item["holdout"])
+            if item.get("kind")=="policy":
+                st.warning("策略获批后，后续云端实验将用它为候选排序。不会改写业务代码。")
             st.code(item.get("diff") or item.get("candidate") or item["request"],language="diff" if item.get("diff") else "python")
             with st.expander("查看实验与独立验收"):
                 st.json(item)
