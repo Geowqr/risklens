@@ -199,7 +199,7 @@ def preferences():
             from .semantic_memory import notes, forget
             saved = notes(user)
             st.markdown(f"**语义记忆 · {len(saved)}/20**")
-            st.caption("主对话示例「记住，我分析逾期时习惯先排查客群结构变化」。确认后保存，相关时参考。")
+            st.caption("主对话示例「记住，我分析逾期时习惯先排查客群结构变化」。模型仅提取当前候选文字，消耗一次模型任务，确认后写入。")
             for key, note in saved.items():
                 with st.container(horizontal=True, vertical_alignment="center"):
                     st.write(note)

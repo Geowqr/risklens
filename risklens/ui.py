@@ -413,6 +413,23 @@ def analysis_card(ws, owner, actions, update):
                 message("assistant","已返回字段确认，旧批准与看板已失效。")
                 st.rerun()
 
+def prepare_memory_offer(user, note):
+    from .semantic_memory import propose
+    from .usage import QuotaError
+    from .usage_view import new_task
+    if not user["ledger"].url:
+        return "当前未连接语义记忆数据库，仍可保存固定偏好。"
+    try:
+        draft, result = propose(user, note, before_call=new_task)
+    except QuotaError as error:
+        return str(error) + " 未保存记忆。"
+    except Exception:
+        return "语义记忆提取未完成，未保存。可稍后重试或使用固定偏好。"
+    if draft:
+        st.session_state.semantic_offer = (user["visitor"], draft)
+    return result
+
+
 def semantic_offer(pending):
     from .semantic_memory import save
     user = st.session_state.get("meter") or {}
@@ -469,16 +486,8 @@ def handle_prompt(text, selected_sources=None, *, correction=False, answering=Fa
     from .memory import command, recall
     if not correction and not answering:
         st.session_state.pop("memory_offer", None)
-        from .semantic_memory import candidate
         st.session_state.pop("semantic_offer", None)
-        user = st.session_state.get("meter") or {}
-        result = command(text, user)
-        if result and result.startswith("未修改记忆") and (note := candidate(text)):
-            if user["ledger"].url:
-                st.session_state.semantic_offer = (user["visitor"], note)
-                result = "要把这条分析习惯保存为语义记忆吗？"
-            else:
-                result = "当前未连接语义记忆数据库，仍可保存固定偏好。"
+        result = command(text, st.session_state.get("meter"), on_candidate=prepare_memory_offer)
         if result is not None:
             message("assistant", result, memory_command=True)
             return

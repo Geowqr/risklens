@@ -28,7 +28,7 @@ def _call(messages,tools=None,timeout=15,json_mode=False,session_id="cli",purpos
         timeout=reserve_model_call(session_id, timeout)
     extra={"thinking":{"type":"disabled"}} if cfg["MODEL_PROVIDER"]=="deepseek" else {"enable_thinking":False}
     client=OpenAI(api_key=cfg["MODEL_API_KEY"],base_url=cfg["MODEL_BASE_URL"],timeout=timeout,max_retries=0)
-    kwargs={"model":cfg["MODEL_NAME"],"messages":messages,"max_tokens":3000,"extra_body":extra,"timeout":timeout}
+    kwargs={"model":cfg["MODEL_NAME"],"messages":messages,"max_tokens":128 if purpose == "memory-extract" else 3000,"extra_body":extra,"timeout":timeout}
     if tools:kwargs["tools"]=tools
     if json_mode:kwargs["response_format"]={"type":"json_object"}
     from risklens.turn import checkpoint

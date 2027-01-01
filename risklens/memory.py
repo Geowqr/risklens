@@ -18,7 +18,7 @@ CATEGORY = {v: k for k, values in OPTIONS.items() for v in values}
 HELP = ("发送「记住，我比较关注 DPD30+ 和 Vintage」可同时保存多项。详略和顺序各选一项。"
         "发送「查看记忆」「忘记：Vintage」「忘记：指标」或「清空记忆」管理偏好。\n\n"
         + "\n\n".join(f"{k} · {' / '.join(v)}" for k, v in OPTIONS.items())
-        + "\n\n也可发送「记住，我分析逾期时习惯先排查客群结构变化」，确认后保存，侧栏可逐条删除。同一账号共享，随本次同意到期或撤回失效。偏好仅供回答参考，不能改变计算口径。")
+        + "\n\n也可发送「记住，我分析逾期时习惯先排查客群结构变化」，模型从本条文字提取习惯，消耗一次模型任务，确认后保存，侧栏可逐条删除。同一账号共享，随本次同意到期或撤回失效。偏好仅供回答参考，不能改变计算口径。")
 # Reserved category, never exposed to the model. Presence means suggestions are enabled.
 SUGGEST = "_suggest"
 
@@ -193,7 +193,7 @@ def _parse(body, forget):
     return values
 
 
-def command(text, user):
+def command(text, user, *, on_candidate=None):
     text = text.strip().rstrip("。！!")
     match = re.match(r"^(?:请|帮我|请帮我)?(记住|忘记)(.*)$", text, re.S)
     if match and match[2].startswith(("了", "吗", "没", "过", "密码")):
@@ -212,6 +212,11 @@ def command(text, user):
             forget = match[1] == "忘记"
             values = _parse(match[2], forget)
             if not values:
+                if not forget and on_candidate is not None:
+                    from .semantic_memory import candidate
+                    note = candidate(text)
+                    if note:
+                        return on_candidate(user, note)
                 return "未修改记忆。请使用以下固定选项。\n\n" + HELP
             with _store(user) as data:
                 _edit(data, values, forget)

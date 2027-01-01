@@ -174,3 +174,96 @@ class MemoryTests(unittest.TestCase):
         m.vector_store.search.return_value = [SimpleNamespace(id=result["results"][0]["id"],
             score=0.9, payload=payload["payloads"][0])]
         self.assertEqual(m.search("逾期",user_id="google:a")["results"][0]["memory"],note)
+
+    def test_mem0_inference_preview_only(self):
+        import json
+        from types import SimpleNamespace
+        from risklens.semantic_memory import propose, AccountVectors
+        user = dict(self.a, ledger=SimpleNamespace(url=True))
+        fact = "我分析逾期时习惯先排查客群结构变化"
+        source = "我主要负责贷后，" + fact
+        existing = {"_note:1": "我分析渠道时习惯先看产品"}
+        def response_for(facts):
+            return SimpleNamespace(choices=[SimpleNamespace(finish_reason="stop",
+                message=SimpleNamespace(content=json.dumps({"facts":facts})))])
+        with patch("risklens.semantic_memory.notes",return_value=existing), \
+             patch.object(AccountVectors,"insert") as write, \
+             patch.object(AccountVectors,"search",return_value=[SimpleNamespace(
+                 id="1",score=.95,payload={"data":existing["_note:1"]})]), \
+             patch("provider._call",return_value=response_for([fact])) as model:
+            draft, info = propose(user,source)
+            self.assertEqual(draft,fact)
+            self.assertIn("相似",info)
+            model.assert_called_once()
+            self.assertEqual(model.call_args.kwargs["purpose"],"memory-extract")
+            self.assertNotIn(existing["_note:1"],str(model.call_args))
+            self.assertNotIn(user["visitor"],str(model.call_args))
+            self.assertIn(source,str(model.call_args))
+            self.assertIsNone(propose(user,existing["_note:1"])[0])
+            self.assertIsNone(propose(user,"这次"+fact)[0])
+            model.assert_called_once()
+            model.return_value = response_for([])
+            self.assertIsNone(propose(user,source)[0])
+            model.return_value = response_for(["我喜欢分析其他渠道风险"])
+            with self.assertRaises(ValueError):
+                propose(user,source)
+            model.side_effect = TimeoutError()
+            with self.assertRaises(TimeoutError):
+                propose(user,source)
+            write.assert_not_called()
+
+    def test_memory_limit_and_authorization(self):
+        from risklens.semantic_memory import propose
+        from risklens.usage import QuotaError
+        note = "我分析逾期时习惯先排查客群结构变化"
+        with patch("provider._call") as model:
+            memory_permission(self.a, False)
+            with self.assertRaises(QuotaError):
+                propose(self.a,note)
+            with patch("risklens.semantic_memory.notes",return_value={i:str(i) for i in range(20)}):
+                self.assertIsNone(propose(self.b,note)[0])
+            model.assert_not_called()
+
+    def test_semantic_confirmation_and_meter(self):
+        from types import SimpleNamespace
+        from streamlit.testing.v1 import AppTest
+        from risklens.semantic_memory import AccountVectors
+        # Real ledger transactions, with only the final PostgreSQL insert replaced.
+        ledger = SimpleNamespace(url=True, transaction=self.db.transaction,
+                                 reserve=self.db.reserve, settle=self.db.settle)
+        user = dict(self.a, ledger=ledger, admin=False, rates=(2,8,2),network="test")
+        fact = "我分析逾期时习惯先排查客群结构变化"
+        client = Mock()
+        create = client.chat.completions.create
+        create.return_value = SimpleNamespace(choices=[SimpleNamespace(finish_reason="stop",
+            message=SimpleNamespace(content='{"facts":["'+fact+'"]}'))],
+            usage=SimpleNamespace(prompt_tokens=100,completion_tokens=20,prompt_cache_hit_tokens=0))
+        app = AppTest.from_string("""
+import streamlit as st
+from risklens.ui import handle_prompt, semantic_offer, init
+init()
+if st.button("提取", key="extract"):
+    handle_prompt("记住，我主要负责贷后，我分析逾期时习惯先排查客群结构变化")
+semantic_offer(False)
+""",default_timeout=30)
+        app.session_state["meter"] = user
+        cfg = dict(MODEL_BASE_URL="mock",MODEL_PROVIDER="deepseek",MODEL_NAME="mock",MODEL_API_KEY="mock")
+        with patch("provider.settings",return_value=cfg),patch("provider.OpenAI",return_value=client), \
+             patch.object(AccountVectors,"insert") as write:
+            app.run()
+            app.button(key="extract").click().run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.session_state.semantic_offer,("google:a",fact))
+            self.assertEqual(create.call_args.kwargs["max_tokens"],128)
+            app.run()
+            app.button(key="note_no").click().run()
+            create.assert_called_once()
+            write.assert_not_called()
+            app.button(key="extract").click().run()
+            app.button(key="note_yes").click().run()
+            self.assertFalse(app.exception)
+            self.assertEqual(create.call_count,2)
+            write.assert_called_once()
+            self.assertEqual(write.call_args.kwargs["payloads"][0]["data"],fact)
+        with self.db.transaction() as sql:
+            self.assertEqual(sql("SELECT sum(turns),sum(output_tokens) FROM risklens_usage WHERE purpose='memory-extract' AND status='settled'").fetchone(),(2,40))

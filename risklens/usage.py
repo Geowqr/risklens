@@ -251,7 +251,8 @@ class Ledger:
 def meter_call(client, kwargs, user, purpose):
     if user and user["admin"]:
         # Let the provider apply its native output limit. No public budget reservation.
-        kwargs.pop("max_tokens", None)
+        if purpose != "memory-extract":
+            kwargs.pop("max_tokens", None)
         return client.chat.completions.create(**kwargs)
     if user is None:
         return client.chat.completions.create(**kwargs)
