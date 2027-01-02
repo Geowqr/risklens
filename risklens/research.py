@@ -164,7 +164,22 @@ def _ask(j,instruction,payload):
         j["tokens"]+=response.usage.total_tokens
         j["cost"]+=2*response.usage.prompt_tokens+8*response.usage.completion_tokens-reserve
     update(j)
-    return json.loads(response.choices[0].message.content or "")
+    raw=response.choices[0].message.content or ""
+    try:
+        return decode_answer(raw)
+    except json.JSONDecodeError as err:
+        j.setdefault("format_errors",[]).append(dict(length=len(raw),line=err.lineno,
+            column=err.colno,reason=err.msg[:70],finish=str(response.choices[0].finish_reason)))
+        update(j)
+        raise
+
+
+def decode_answer(raw):
+    # Ignore surrounding Markdown only. Never guess missing values or execute text.
+    raw=raw.strip().lstrip("\ufeff")
+    if raw.startswith("```") and raw.endswith("```") and "\n" in raw:
+        raw=raw.split("\n",1)[1][:-3].strip()
+    return json.loads(raw)
 
 
 def ask(j,instruction,payload):
@@ -173,8 +188,8 @@ def ask(j,instruction,payload):
             obj=_ask(j,instruction,payload)
             if isinstance(obj,dict):
                 return obj
-        except json.JSONDecodeError:
-            pass
+        except json.JSONDecodeError as exc:
+            instruction+=f" 输出第{exc.lineno}行第{exc.colno}列无法解析，{exc.msg[:60]}。"
         instruction+=" 上次返回无效 JSON。用简短示例，使用 null 而非 None，严格配对所有括号。"
     raise ValueError("连续两次返回无效 JSON")
 
