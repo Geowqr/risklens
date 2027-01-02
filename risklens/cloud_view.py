@@ -68,6 +68,8 @@ def render(user):
         if item:
             if trace:=item.get("explore"):
                 st.write(f"索引 {trace['indexed']} 个函数，识别 {trace['edges']} 条调用关系，{trace['eligible']} 个可探索目标。")
+                if trace.get("probed"):
+                    st.caption(f"实际试运行 {trace['probed']} 个函数，{len(trace['shortlist'])} 个满足输入类型检查。")
                 with st.expander("查看选题依据、假设与反例",expanded=True):
                     st.dataframe([{k:x[k] for k in ("ref","score","edits","test_calls")} for x in trace["shortlist"]],hide_index=True)
                     st.caption("score 为探索优先级，edits 为近期模块变更次数，test_calls 为测试中的同名调用次数，不能代替覆盖率。")
